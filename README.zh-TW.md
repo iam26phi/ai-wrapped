@@ -4,9 +4,9 @@
 
 `ai-wrapped` 會讀你電腦裡各家 AI 工具本來就留著的對話紀錄，做成一個有動畫、單一檔案的網頁：這一年送出幾則訊息、都在幾點送、最常找哪個 Agent、AI 自己開了多少段對話、你的口頭禪是什麼。
 
-![screenshot](docs/screenshot.png)
+![ai-wrapped 的三套版面（假資料）](docs/ai-wrapped.gif)
 
-[English](README.md) · 假資料示範頁：[Classic](docs/demo/index.zh-TW.html) · [Terminal](docs/demo/terminal/index.zh-TW.html) · [Neon](docs/demo/neon/index.zh-TW.html)
+**[打開示範頁](https://iam26phi.github.io/ai-wrapped/demo/index.zh-TW.html)**（假資料）· [Terminal](https://iam26phi.github.io/ai-wrapped/demo/terminal/index.zh-TW.html) · [Neon](https://iam26phi.github.io/ai-wrapped/demo/neon/index.zh-TW.html) · [English](README.md)
 
 ## 讀得到哪些工具
 
@@ -64,9 +64,9 @@ python3 scripts/wrapped.py all --hosts local,my-mini,work-laptop
 
 | 版面 | 樣子 | 示範頁（假資料） |
 |---|---|---|
-| `classic`（預設） | 大塊鮮豔色、圓體數字、旋轉的圓環與色塊 | [中文](docs/demo/index.zh-TW.html) · [English](docs/demo/index.html) |
-| `terminal` | 老式螢幕：等寬字、黑底綠字與琥珀字、掃描線、閃爍的游標 | [中文](docs/demo/terminal/index.zh-TW.html) · [English](docs/demo/terminal/index.html) |
-| `neon` | 霓虹夜：深色漸層夜空配發光的桃紅、青、金，條紋夕陽與會動的格線地板 | [中文](docs/demo/neon/index.zh-TW.html) · [English](docs/demo/neon/index.html) |
+| `classic`（預設） | 大塊鮮豔色、圓體數字、旋轉的圓環與色塊 | [中文](https://iam26phi.github.io/ai-wrapped/demo/index.zh-TW.html) · [English](https://iam26phi.github.io/ai-wrapped/demo/) |
+| `terminal` | 老式螢幕：等寬字、黑底綠字與琥珀字、掃描線、閃爍的游標 | [中文](https://iam26phi.github.io/ai-wrapped/demo/terminal/index.zh-TW.html) · [English](https://iam26phi.github.io/ai-wrapped/demo/terminal/) |
+| `neon` | 霓虹夜：深色漸層夜空配發光的桃紅、青、金，條紋夕陽與會動的格線地板 | [中文](https://iam26phi.github.io/ai-wrapped/demo/neon/index.zh-TW.html) · [English](https://iam26phi.github.io/ai-wrapped/demo/neon/) |
 
 ![三套版面](docs/themes.png)
 
