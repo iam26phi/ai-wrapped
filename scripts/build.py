@@ -73,7 +73,7 @@ def _dress(html, theme):
 
 def build(stats, story=None, theme=DEFAULT_THEME):
     story = story or {}
-    show = dict(topics=True, marathon=False, first=False)
+    show = dict(topics=True, habits=True, marathon=False, first=False)
     show.update(story.get('show') or {})
     D = {k: stats[k] for k in ('year', 'tz', 'srcs', 'src', 'prompts', 'chars', 'sessions', 'autos', 'allSessions', 'month', 'monTot', 'days',
                                'activeDays', 'busiest', 'streak', 'hour', 'night', 'weekday', 'models', 'nModels', 'tok', 'tokOut',
@@ -85,6 +85,7 @@ def build(stats, story=None, theme=DEFAULT_THEME):
     D['topics'] = (story.get('topics') or stats.get('topics') or []) if show['topics'] else []
     first = stats.get('first') or {}
     D['firstSrc'] = first.get('src')
+    D['habits'] = (stats.get('habits') or None) if show['habits'] else None
     D['marathon'] = stats.get('marathon') if show['marathon'] else None       # session titles: opt-in
     D['first'] = first if show['first'] else None                             # a verbatim quote: opt-in
     for k_story, k_data in (('title', 'title'), ('sourceNames', 'srcNames'), ('text', 'text'), ('storyLines', 'storyLines'),

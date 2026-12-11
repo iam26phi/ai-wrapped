@@ -45,7 +45,7 @@ One marker per section, followed by the decoration for that section. Text before
 ```
 
 - The words after the section id become the section's `class`.
-- Section ids: `cover total months streak clockS srcs auto tok modelsS phrS man topicsS maraS firstS final`. An unknown id stops the build with an error.
+- Section ids: `cover total months streak clockS srcs auto tok habitS modelsS phrS man topicsS maraS firstS final`. An unknown id stops the build with an error.
 - Give decoration the class `shape` to get parallax and mouse drift for free (the 2nd and 3rd shape in a section move at different speeds). Draw the shape itself with your own classes in `theme.css`.
 - `<span id="marq">` is optional: if a theme has one, the skeleton fills it with the catchphrases.
 

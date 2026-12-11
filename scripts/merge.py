@@ -83,6 +83,16 @@ def merge(datasets):
     out['say'] = {k[4:]: v for k, v in st.items() if k.startswith('say:')}
     out['slash'] = sl.most_common(5)
     out['notes'] = {k: v for k, v in st.items() if k in ('antigravity:conversations', 'openclaw:trajectory_runs', 'codex:unreadable') and v}
+    # ---- usage habits: shares of API requests (only tools that log every request; see README) ----
+    hb = {}
+    for d in datasets:
+        for k, v in (d.get('habits') or {}).items():
+            h = hb.setdefault(k, dict(n=0, big=0, bigAt=v.get('bigAt'), first=v['first'], last=v['last']))
+            h['n'] += v['n']; h['big'] += v['big']
+            if 'rebuild' in v: h['rebuild'] = h.get('rebuild', 0) + v['rebuild']
+            h['first'] = min(h['first'], v['first']); h['last'] = max(h['last'], v['last'])
+    out['habits'] = {k: dict({x: h[x] for x in ('n', 'big', 'bigAt', 'rebuild') if x in h}, **{'from': dk(h['first']), 'to': dk(h['last'])})
+                     for k, h in sorted(hb.items(), key=lambda x: -x[1]['n']) if h['n']}
     # ---- catchphrases: whole short messages you keep sending ----
     shorts = [(k, v) for k, v in sh.most_common(200) if len(k) >= 2 and not k.isdigit() and v >= 3]
     out['phrases'] = [list(x) for x in shorts[:8]]

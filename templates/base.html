@@ -89,6 +89,13 @@ section.on .clock rect{transform:scaleY(1)}
 .list h3{font-size:clamp(20px,3.6vw,30px);font-weight:900;line-height:1.25}
 .list small{font-weight:700;opacity:.75;font-size:14px}
 blockquote{font-size:clamp(24px,4.6vw,42px);font-weight:900;line-height:1.4;margin-top:22px;padding-left:22px;border-left:8px solid var(--a)}
+.hab{display:grid;gap:26px;margin-top:26px}
+.hab h3{font-size:clamp(20px,3.6vw,30px);font-weight:900;line-height:1.2} .hab small{display:block;font-weight:700;opacity:.75;font-size:14px;margin-top:2px}
+.hab .m{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:baseline;margin-top:12px}
+.hab .m span{font-weight:800;font-size:clamp(15px,2.4vw,20px)}
+.hab .m b{font-family:var(--num);font-weight:900;font-size:clamp(26px,4.6vw,42px);line-height:1;color:var(--a);font-variant-numeric:tabular-nums}
+.hab .track{grid-column:1/-1;height:10px;border-radius:10px;background:rgba(0,0,0,.14);overflow:hidden}
+.hab .track i{display:block;height:100%;width:0;border-radius:10px;background:var(--a);transition:width 1.1s cubic-bezier(.2,.8,.2,1) .3s}
 .card{background:var(--card-bg);color:var(--card-fg);border-radius:28px;padding:clamp(22px,4vw,36px);margin-top:26px;box-shadow:10px 10px 0 var(--a)}
 .card .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:18px}
 .card .g .mid{font-size:clamp(30px,6vw,52px);color:var(--card-num)} .card .g span{font-weight:800;font-size:14px;display:block;margin-top:2px}
@@ -231,6 +238,15 @@ __THEME_CSS__
   </div>
 </section>
 
+<section id="habitS">
+  <div class="inner">
+    <div class="kicker" data-t="hab_k"></div>
+    <h2 data-t="hab_h"></h2>
+    <div class="hab slide" id="hab"></div>
+    <p class="note" data-t="hab_note"></p>
+  </div>
+</section>
+
 <section id="modelsS">
   <div class="inner">
     <div class="kicker" data-t="models_k"></div>
@@ -321,6 +337,8 @@ const L={zh:{
  src_note:'以你親手送出的訊息數計。',src_rest:'另有 {list}。',src_detail:'{t} 次工具呼叫・含自動共 {a} 段',src_out:'・AI 寫出 {o} token',
  auto_k:'但真正的大宗不是你開的',auto_h:'段對話，是 AI <em>自己開的</em>',auto_lead:'你每開 1 段對話，背後平均有 <em>{r}</em> 段是子代理、排程或 Agent 互相派工。',auto_l:'段 {src} 自動執行',
  tok_k:'流過這些對話的 TOKEN',tok_h:'其中 AI 親手寫出 <em>{n}</em>',tools_l:'次工具呼叫',shell_l:'次是在終端機下指令',tok_note:'Token 含重複讀取的快取（通常佔絕大多數），所以數字很大，不等於帳單。',
+ hab_k:'用量習慣',hab_h:'對話拖多<em>長</em>？<br>快取放多<em>冷</em>？',hab_src:'{a}–{b} · {n} 次請求',hab_big:'上下文超過 {k}',hab_rb:'離開一陣子回來、整段重算',
+ hab_note:'以請求次數計（每 100 次有幾次）。上下文＝一次請求送進模型的全部內容，含快取。整段重算＝同一段對話隔超過 5 分鐘再問、上下文至少 1 萬、讀快取不到一半。只算上面日期內有逐次紀錄的請求，通常不是全年（Claude Code 預設只留約 30 天）。',
  models_k:'年度模型排行',models_h:'一年用過 <em>{n}</em> 種模型，<br>最常上場的是這幾位',models_note:'以各模型經手的訊息／回合數計；各工具算法略有不同，名次供參考。',
  phr_k:'年度口頭禪',phr_h:'你最常說的一句：<br>「<em>{p}</em>」',phr_note:'數字是全年出現次數。',phr_slash:'最常敲的指令：{list}。',times:'{n} 次',
  man_k:'禮貌指數',man_h:'每說 1 次謝謝，<br>就請 AI 幫了 <em>{r}</em> 次忙',man_h0:'一整年，<br><em>沒說過</em>一次謝謝',man_help:'則在請 AI 幫忙',man_please:'則有說「請」',man_why:'則在問為什麼',man_thanks:'則有說謝謝',
@@ -346,6 +364,8 @@ en:{
  src_note:'Counted by messages you personally sent.',src_rest:' Also: {list}.',src_detail:'{t} tool calls · {a} sessions incl. automated',src_out:' · AI wrote {o} tokens',
  auto_k:'BUT MOST SESSIONS WERE NOT YOURS',auto_h:'sessions were started <em>by the AI itself</em>',auto_lead:'For every chat you opened, <em>{r}</em> more ran as subagents, schedules or agent-to-agent hand-offs.',auto_l:'automated {src} sessions',
  tok_k:'TOKENS THAT FLOWED THROUGH',tok_h:'of which the AI wrote <em>{n}</em>',tools_l:'tool calls',shell_l:'of them were shell commands',tok_note:'Includes cache re-reads (usually the vast majority), so this is big and is not your bill.',
+ hab_k:'USAGE HABITS',hab_h:'Long chats,<br><em>cold</em> caches',hab_src:'{a} – {b} · {n} requests',hab_big:'Context over {k}',hab_rb:'Back after a break, all re-read',
+ hab_note:'Share of requests. Context = everything sent to the model in one request, cache included. Re-read = same chat, over 5 minutes since the last request, 10K+ context, under half of it read from cache. Only requests logged between the dates above count, so this is usually not the whole year (Claude Code keeps about 30 days by default).',
  models_k:'MODEL CHART',models_h:'<em>{n}</em> models used this year.<br>These showed up most',models_note:'Ranked by messages/turns handled. Tools count differently, so treat the order as a rough guide.',
  phr_k:'YOUR CATCHPHRASES',phr_h:'What you said most:<br>“<em>{p}</em>”',phr_note:'Numbers are occurrences over the year.',phr_slash:' Most used commands: {list}.',times:'{n}×',
  man_k:'MANNERS CHECK',man_h:'<em>{r}</em> requests for help<br>per thank-you',man_h0:'A whole year,<br><em>not one</em> thank-you',man_help:'asked the AI for help',man_please:'said “please”',man_why:'asked “why”',man_thanks:'said thanks',
@@ -372,7 +392,7 @@ const SRC=k=>[NAMES[k]||k,COLS[k]||XCOL[D.srcs.indexOf(k)%XCOL.length]];
 document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
 // 沒資料的卡片先拿掉
 const say=D.say||{};
-[['auto',D.autos>0],['tok',D.tok>0],['modelsS',(D.models||[]).length>0],['phrS',(D.phrases||[]).length>=3],['man',(say.help||0)+(say.please||0)+(say.thanks||0)>0],
+[['auto',D.autos>0],['tok',D.tok>0],['habitS',!!D.habits&&Object.keys(D.habits).length>0],['modelsS',(D.models||[]).length>0],['phrS',(D.phrases||[]).length>=3],['man',(say.help||0)+(say.please||0)+(say.thanks||0)>0],
  ['topicsS',(D.topics||[]).length>=4],['maraS',(D.marathon||[]).length>0],['firstS',!!(D.first&&D.first.text)]].forEach(([id,ok])=>{if(!ok)document.getElementById(id).remove()});
 document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T(e.dataset.t));
 const set=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
@@ -426,6 +446,10 @@ if($('#auto')){set('autoLead',T('auto_lead',{r:(D.autos/Math.max(1,D.sessions)).
   const rows=D.autoRows||D.srcs.filter(k=>D.src[k].autos>0).sort((a,b)=>D.src[b].autos-D.src[a].autos).slice(0,4).map(k=>[D.src[k].autos,T('auto_l',{src:esc(SRC(k)[0])})]);
   set('autoRow',rows.map(x=>'<div class="stat"><div class="mid" style="font-size:clamp(30px,5.6vw,56px)">'+fmt(x[0])+'</div><span>'+x[1]+'</span></div>').join(''))}
 if($('#tok')){set('tokUnit',tokB[1].trim());set('tokH',T('tok_h',{n:bigS(D.tokOut)}))}
+if($('#habitS')){const pc=(a,n)=>{const v=a/n*100;return v>0&&v<.1?'<0.1%':v.toFixed(1)+'%'},kk=n=>lang==='zh'?fmt(n/1e4)+' 萬':fmt(n/1e3)+'K';
+  const row=(lab,a,n)=>'<div class="m"><span>'+lab+'</span><b>'+pc(a,n)+'</b><div class="track"><i data-w="'+(a/n*100)+'"></i></div></div>';
+  set('hab',Object.keys(D.habits).map((k,i)=>{const h=D.habits[k];return '<div style="--i:'+i+'"><h3>'+esc(SRC(k)[0])+'</h3><small>'+T('hab_src',{a:md(h.from),b:md(h.to),n:fmt(h.n)})+'</small>'+
+    row(T('hab_big',{k:kk(h.bigAt)}),h.big,h.n)+(h.rebuild!=null?row(T('hab_rb'),h.rebuild,h.n):'')+'</div>'}).join(''))}
 if($('#modelsS')){set('modelsH',T('models_h',{n:D.nModels}));const mx=Math.sqrt(D.models[0][1]);
   set('models',D.models.map((m,i)=>'<div class="r" style="--i:'+i+'"><div class="n">'+(i+1)+'</div><div class="name">'+esc(m[0])+'<span>'+fmt(m[1])+'</span></div><div class="track"><b data-w="'+(Math.sqrt(m[1])/mx*100)+'"></b></div></div>').join(''))}
 if($('#phrS')){const mx=D.phrases[0][1];set('phrH',T('phr_h',{p:esc(D.phrases[0][0])}));
