@@ -2,6 +2,6 @@
   "label": "Terminal",
   "description": "A phosphor screen: monospace type, green and amber text on black, scanlines and a blinking cursor.",
   "confetti": ["#3dff74", "#ffb627", "#6fe3ff", "#b9ffcb", "#ff7a5c"],
-  "sourceColors": {"claude": "#ffb627", "codex": "#3dff74", "cursor": "#6fe3ff", "hermes": "#ff7a5c", "openclaw": "#ff9bd2", "opencode": "#c3a6ff"},
+  "sourceColors": {"claude": "#ffb627", "codex": "#3dff74", "cursor": "#6fe3ff", "hermes": "#ff7a5c", "openclaw": "#ff9bd2", "opencode": "#c3a6ff", "antigravity": "#d4ff5a"},
   "extraColors": ["#d4ff5a", "#ffd88a", "#9ad8ff", "#e9b0ff"]
 }
