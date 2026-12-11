@@ -1,0 +1,8 @@
+# your data never belongs in git
+data/
+dist/
+config.json
+story.json
+__pycache__/
+*.pyc
+.DS_Store

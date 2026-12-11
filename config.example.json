@@ -1,0 +1,8 @@
+{
+  "name": "Alex",
+  "lang": "en",
+  "year": 2026,
+  "tz": null,
+  "hosts": ["local"],
+  "auto_prefixes": []
+}
