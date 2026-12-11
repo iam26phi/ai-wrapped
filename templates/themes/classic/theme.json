@@ -1,0 +1,5 @@
+{
+  "label": "Classic",
+  "description": "The original look: bold flat colors, rounded numbers, spinning rings and blobs.",
+  "confetti": ["#ff4a2e", "#ffdf3d", "#2a36ff", "#7af0bf", "#ff9bd2", "#7b3cff", "#fff4e0"]
+}

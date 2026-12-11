@@ -40,7 +40,7 @@ python3 scripts/wrapped.py all --hosts local,my-mini,work-laptop
 
 The collector script is piped over ssh and run read-only. Nothing is installed or left behind, and a session that shows up on several machines is counted once.
 
-Settings can live in `config.json` (copy `config.example.json`). Flags override it: `--year`, `--tz` (UTC offset in hours), `--hosts`, `--name`, `--lang` (`en` or `zh-TW`).
+Settings can live in `config.json` (copy `config.example.json`). Flags override it: `--year`, `--tz` (UTC offset in hours), `--hosts`, `--name`, `--lang` (`en` or `zh-TW`), `--theme`.
 
 ## Make it yours: `story.json`
 
@@ -56,7 +56,17 @@ The first build picks catchphrases and topics automatically. To tune the story, 
 }
 ```
 
-`data/stats.json` contains candidate lists (`candidates.*`) to choose from. Any headline can be overridden through `text`; the keys are in the `L` table inside `templates/wrapped.html`.
+`data/stats.json` contains candidate lists (`candidates.*`) to choose from. Any headline can be overridden through `text`; the keys are in the `L` table inside `templates/base.html`.
+
+## Themes
+
+The look of the page is a theme. Pick one with `--theme <name>` or `"theme"` in `config.json`; the default is `classic`.
+
+```bash
+python3 scripts/wrapped.py build --theme classic
+```
+
+Every theme shares one skeleton (`templates/base.html`: the sections, the text and the page logic) and only changes colors, fonts, shapes and animation. To add one, see [`templates/THEMES.md`](templates/THEMES.md).
 
 ## Use it as an agent skill
 
@@ -92,7 +102,8 @@ scripts/collect.py   read-only scanner, prints one JSON (runs locally or over ss
 scripts/merge.py     merges machines into data/stats.json
 scripts/build.py     stats.json + story.json -> dist/index.html
 scripts/wrapped.py   the command that ties them together
-templates/wrapped.html
+templates/base.html  the page skeleton shared by all themes (sections, text, logic)
+templates/themes/    one folder per theme (colors, fonts, shapes); see templates/THEMES.md
 SKILL.md             instructions for an AI agent
 ```
 

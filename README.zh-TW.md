@@ -40,7 +40,7 @@ python3 scripts/wrapped.py all --hosts local,my-mini,work-laptop
 
 統計腳本是經 ssh 送過去、唯讀執行的，不會在對方機器上安裝或留下任何東西；同一段對話出現在多台機器只算一次。
 
-設定可以寫在 `config.json`（複製 `config.example.json`）。指令參數優先：`--year`、`--tz`（時區，UTC 加幾小時）、`--hosts`、`--name`、`--lang`（`en` 或 `zh-TW`）。
+設定可以寫在 `config.json`（複製 `config.example.json`）。指令參數優先：`--year`、`--tz`（時區，UTC 加幾小時）、`--hosts`、`--name`、`--lang`（`en` 或 `zh-TW`）、`--theme`（版面）。
 
 ## 客製文案：`story.json`
 
@@ -56,7 +56,17 @@ python3 scripts/wrapped.py all --hosts local,my-mini,work-laptop
 }
 ```
 
-`data/stats.json` 裡有候選清單（`candidates.*`）可以挑。任何一句標題都能用 `text` 覆寫，鍵名在 `templates/wrapped.html` 的 `L` 表。
+`data/stats.json` 裡有候選清單（`candidates.*`）可以挑。任何一句標題都能用 `text` 覆寫，鍵名在 `templates/base.html` 的 `L` 表。
+
+## 版面
+
+網頁的外觀叫版面（theme）。用 `--theme <名稱>` 或 `config.json` 的 `"theme"` 選，預設是 `classic`。
+
+```bash
+python3 scripts/wrapped.py build --theme classic
+```
+
+所有版面共用同一份骨架（`templates/base.html`：卡片順序、文字與翻頁邏輯），每套版面只換配色、字型、圖形與動畫。想新增一套，看 [`templates/THEMES.md`](templates/THEMES.md)（英文）。
 
 ## 當成 Agent 的 skill 用
 
