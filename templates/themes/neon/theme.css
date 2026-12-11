@@ -1,0 +1,76 @@
+/* Neon: a night drive. Glowing pink, cyan and gold on deep gradient skies, a striped sun, a moving grid floor and stars. */
+:root{
+  --pink:#ff3df0; --cyan:#2ef9ff; --gold:#ffe14d; --lime:#8dff6a; --orange:#ff8a3d; --violet:#a98bff; --night:#07031a;
+  /* tokens the skeleton reads */
+  --font:"Avenir Next","Futura","Segoe UI","PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:"Avenir Next Condensed","Futura","Bahnschrift","DIN Condensed","Arial Narrow","PingFang TC",sans-serif;
+  --page-bg:var(--night);
+  --on-src:#14042a; --on-a:#14042a; --on-b:#14042a;
+  --card-bg:#140838; --card-fg:#f7eeff; --card-num:var(--cyan);
+  --clock-day:#8b72ff; --clock-night:var(--pink); --clock-peak:var(--gold); --clock-hi:#ffffff; --clock-label:#f7eeff;
+}
+/* --bg stays a solid color (text sometimes uses it); the sky gradient is painted on top */
+section{--bg:#1a0838;--fg:#f7eeff;--a:var(--pink);--b:var(--cyan);--sky:linear-gradient(180deg,#0b0428 0%,#260a52 58%,#4e0c5e 100%);background:var(--sky)}
+.n-dusk{--bg:#1a0838;--a:var(--pink);--b:var(--cyan);--sky:linear-gradient(180deg,#0b0428 0%,#260a52 58%,#4e0c5e 100%)}
+.n-ocean{--bg:#04182e;--a:var(--cyan);--b:var(--gold);--sky:linear-gradient(180deg,#020a1c 0%,#06264a 60%,#0a4560 100%)}
+.n-ember{--bg:#24061a;--a:var(--orange);--b:var(--pink);--sky:linear-gradient(180deg,#12020e 0%,#3a0820 55%,#6a1630 100%)}
+.n-acid{--bg:#06191a;--a:var(--lime);--b:var(--cyan);--sky:linear-gradient(180deg,#020c0e 0%,#08262a 60%,#0d3d34 100%)}
+.n-violet{--bg:#120a3a;--a:var(--gold);--b:var(--pink);--sky:linear-gradient(180deg,#05031a 0%,#1a1060 60%,#3a1a8a 100%)}
+
+/* type: glowing headlines, slanted heavy numbers */
+h1,h2,blockquote{text-shadow:0 0 22px color-mix(in srgb,var(--a) 55%,transparent)}
+h1 em,h2 em,p em,blockquote em{text-shadow:0 0 14px color-mix(in srgb,var(--a) 75%,transparent)}
+.big,.mid{font-style:italic;font-weight:800;letter-spacing:-.02em}
+/* the digit wheels clip text-shadow, so the big number glows with a filter instead; padding keeps slanted digits inside their wheel */
+.big{color:var(--b);filter:drop-shadow(0 0 6px var(--b)) drop-shadow(0 0 22px color-mix(in srgb,var(--b) 60%,transparent))}
+.big .dg{padding:0 .07em;margin:0 -.07em}
+.stat .mid,.hab .m b{text-shadow:0 0 12px color-mix(in srgb,var(--a) 80%,transparent)}
+.kicker{color:var(--b);text-shadow:0 0 10px color-mix(in srgb,var(--b) 70%,transparent);opacity:1}
+.read{background:color-mix(in srgb,var(--fg) 10%,transparent);border:1px solid color-mix(in srgb,var(--b) 55%,transparent)}
+
+/* charts: lit tubes */
+.months .stack{border-radius:6px 6px 2px 2px;box-shadow:0 0 18px color-mix(in srgb,var(--a) 45%,transparent)}
+.heat i{background:color-mix(in srgb,var(--fg) 9%,transparent)}
+.heat i.l3{box-shadow:0 0 6px var(--a)} .heat i.l4{box-shadow:0 0 8px var(--b)}
+.clock{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--a) 60%,transparent))}
+.rank .track,.hab .track{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.rank .track b,.hab .track i{background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 12px var(--a)}
+.trio .p{box-shadow:0 0 26px rgba(255,255,255,.2)}
+/* phones: let the detail line wrap instead of pushing the bar off screen */
+@media (max-width:560px){.trio .p{min-width:min(100%,19em)}.trio small{white-space:normal}}
+/* catchphrases and topics: neon-sign outlines instead of filled bubbles */
+.phr div{background:transparent;color:var(--fg);border:2px solid var(--fg);box-shadow:0 0 10px color-mix(in srgb,var(--fg) 60%,transparent),inset 0 0 10px color-mix(in srgb,var(--fg) 30%,transparent);text-shadow:0 0 10px var(--fg)}
+.phr div:nth-child(3n+1){background:transparent;color:var(--a);border-color:var(--a);box-shadow:0 0 12px var(--a),inset 0 0 12px color-mix(in srgb,var(--a) 40%,transparent);text-shadow:0 0 12px var(--a)}
+.phr div:nth-child(3n+2){background:transparent;color:var(--b);border-color:var(--b);box-shadow:0 0 12px var(--b),inset 0 0 12px color-mix(in srgb,var(--b) 40%,transparent);text-shadow:0 0 12px var(--b)}
+.chips div{border-width:2px;border-color:var(--b);color:var(--fg);box-shadow:0 0 10px color-mix(in srgb,var(--b) 70%,transparent)}
+.chips div:nth-child(-n+3){background:var(--b);color:var(--on-b);box-shadow:0 0 18px var(--b)}
+.list .it{border-left-color:var(--b);box-shadow:-8px 0 14px -6px var(--b)}
+blockquote{border-left-color:var(--b);box-shadow:-10px 0 18px -8px var(--b)}
+.card{border-radius:22px;border:2px solid var(--b);background:linear-gradient(160deg,#1d0c4a,#0d0626 70%);box-shadow:0 0 0 1px color-mix(in srgb,var(--b) 40%,transparent),0 0 40px color-mix(in srgb,var(--b) 55%,transparent),inset 0 0 40px color-mix(in srgb,var(--a) 20%,transparent)}
+.card:active{transform:scale(.98);box-shadow:0 0 70px var(--b)}
+.card h3{background:linear-gradient(90deg,var(--a),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h3 .ch{color:transparent}
+.card .g .mid{text-shadow:0 0 12px color-mix(in srgb,var(--card-num) 70%,transparent)}
+
+/* background shapes (used in sections.html) */
+.stars{inset:-30%;opacity:.75;background-size:240px 240px;animation:twinkle 5s ease-in-out infinite alternate;
+  background-image:radial-gradient(1.6px 1.6px at 22px 40px,#fff,transparent),radial-gradient(1px 1px at 130px 18px,#fff,transparent),radial-gradient(1.4px 1.4px at 80px 150px,#ffd6fb,transparent),radial-gradient(1px 1px at 200px 110px,#fff,transparent),radial-gradient(1.2px 1.2px at 170px 210px,#c9fbff,transparent),radial-gradient(1px 1px at 40px 200px,#fff,transparent)}
+.sun{border-radius:50%;background:linear-gradient(180deg,var(--gold) 8%,var(--orange) 45%,var(--pink) 80%);opacity:.8;box-shadow:0 0 80px color-mix(in srgb,var(--pink) 50%,transparent);
+  -webkit-mask:linear-gradient(#000 45%,transparent 45%) top/100% 100% no-repeat,repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 24px);mask:linear-gradient(#000 45%,transparent 45%) top/100% 100% no-repeat,repeating-linear-gradient(180deg,#000 0 16px,transparent 16px 24px);animation:float 9s ease-in-out infinite alternate}
+.floor{left:-40%;right:-40%;bottom:-12%;height:42%;opacity:.55;transform:perspective(260px) rotateX(64deg);transform-origin:50% 100%;
+  background:linear-gradient(var(--a) 2px,transparent 2px) 0 0/72px 48px,linear-gradient(90deg,var(--a) 2px,transparent 2px) 0 0/72px 48px;filter:drop-shadow(0 0 6px var(--a));animation:drive 1.8s linear infinite}
+.halo{border-radius:50%;border:3px solid var(--b);box-shadow:0 0 24px var(--b),inset 0 0 24px var(--b);opacity:.55;animation:pulse 3.2s ease-in-out infinite}
+.beam{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--a),transparent);box-shadow:0 0 12px var(--a);opacity:.7;animation:sweep 6s ease-in-out infinite alternate}
+.peaks{left:-5%;right:-5%;bottom:0;height:24vh;opacity:.35;background:linear-gradient(transparent,color-mix(in srgb,var(--a) 50%,transparent));
+  clip-path:polygon(0 100%,0 70%,12% 30%,22% 62%,34% 12%,47% 58%,58% 28%,70% 66%,82% 20%,92% 54%,100% 36%,100% 100%)}
+@keyframes twinkle{to{opacity:.35}}
+@keyframes float{to{transform:translateY(-3vh)}}
+@keyframes drive{to{background-position:0 48px,0 0}}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.04)}}
+@keyframes sweep{to{transform:translateX(18vw) scaleX(1.3)}}
+
+/* cover: the catchphrases light up a tilted sign */
+.marq{position:absolute;z-index:1;left:-10%;width:120%;bottom:10vh;rotate:-4deg;color:var(--b);font-weight:800;font-style:italic;white-space:nowrap;overflow:hidden;padding:.4em 0;font-size:clamp(17px,3.2vw,28px);
+  border-top:2px solid var(--a);border-bottom:2px solid var(--a);background:color-mix(in srgb,var(--night) 70%,transparent);box-shadow:0 0 18px var(--a),inset 0 0 18px color-mix(in srgb,var(--a) 40%,transparent);text-shadow:0 0 10px var(--b);translate:0 calc(var(--p,0)*-40vh)}
+.marq span{display:inline-block;animation:marq 26s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}

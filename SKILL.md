@@ -15,9 +15,10 @@ All paths below are relative to this skill's folder.
 - **Year** (default: current year) and **display name** for the cover.
 - **Language**: `en` or `zh-TW`.
 - **Machines**: only this one, or also others reachable by `ssh <alias>` without a password prompt?
+- **Look**: theme `classic` (default; bold flat colors), `terminal` (green and amber monospace on black) or `neon` (glowing colors on night skies). Demo pages with fake data: `docs/demo/index.html`, `docs/demo/terminal/index.html`, `docs/demo/neon/index.html`.
 - **Privacy**: may the page show (a) session titles of the longest chats and (b) the first message of the year, quoted? Default **no** to both.
 
-Write the answers to `config.json` (see `config.example.json`). `hosts` is a list like `["local", "my-mini"]`.
+Write the answers to `config.json` (see `config.example.json`; the look goes in `"theme"`). To switch looks later, run `python3 scripts/wrapped.py build --theme <name>`: no need to collect again. `hosts` is a list like `["local", "my-mini"]`.
 `auto_prefixes` is optional: prompts starting with one of these strings are treated as machine-written (e.g. a ticket template another agent fills in).
 
 ## 2. Collect and build a first draft

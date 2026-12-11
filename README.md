@@ -6,7 +6,7 @@ Your year with AI agents, as a Wrapped-style page.
 
 ![screenshot](docs/screenshot.png)
 
-[繁體中文說明](README.zh-TW.md) · Demo page with fake data: [`docs/demo/index.html`](docs/demo/index.html)
+[繁體中文說明](README.zh-TW.md) · Demo pages with fake data: [Classic](docs/demo/index.html) · [Terminal](docs/demo/terminal/index.html) · [Neon](docs/demo/neon/index.html)
 
 ## What it reads
 
@@ -60,10 +60,21 @@ The first build picks catchphrases and topics automatically. To tune the story, 
 
 ## Themes
 
-The look of the page is a theme. Pick one with `--theme <name>` or `"theme"` in `config.json`; the default is `classic`.
+The look of the page is a theme. Three come with it:
+
+| Theme | Look | Demo (fake data) |
+|---|---|---|
+| `classic` (default) | Bold flat colors, rounded numbers, spinning rings and blobs | [en](docs/demo/index.html) · [zh-TW](docs/demo/index.zh-TW.html) |
+| `terminal` | A phosphor screen: monospace type, green and amber text on black, scanlines, a blinking cursor | [en](docs/demo/terminal/index.html) · [zh-TW](docs/demo/terminal/index.zh-TW.html) |
+| `neon` | A night drive: glowing pink, cyan and gold on deep gradient skies, a striped sun, a moving grid floor | [en](docs/demo/neon/index.html) · [zh-TW](docs/demo/neon/index.zh-TW.html) |
+
+![The three themes](docs/themes.png)
+
+Pick one with `--theme <name>`, or put `"theme": "<name>"` in `config.json` (the flag wins). A misspelled name stops with a list of the installed themes. Switching themes only needs a rebuild; your data is not collected again.
 
 ```bash
-python3 scripts/wrapped.py build --theme classic
+python3 scripts/wrapped.py build --theme terminal
+python3 scripts/wrapped.py demo --theme neon        # fake data -> docs/demo/neon/index.html
 ```
 
 Every theme shares one skeleton (`templates/base.html`: the sections, the text and the page logic) and only changes colors, fonts, shapes and animation. To add one, see [`templates/THEMES.md`](templates/THEMES.md).

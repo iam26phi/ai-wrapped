@@ -5,7 +5,7 @@ A page is one **skeleton** dressed in one **theme**.
 - `templates/base.html` is the skeleton, shared by every theme: the sections and their order, the text table `L` (both languages), the numbers, charts, scrolling, counters and tap interactions, plus the layout and typography CSS.
 - `templates/themes/<name>/` is a theme: colors, fonts, background shapes and decorative animation. Nothing else.
 
-`scripts/build.py` puts the two together into a single self-contained HTML file. Pick a theme with `--theme <name>` or `"theme": "<name>"` in `config.json` (the flag wins). The default is `classic`.
+`scripts/build.py` puts the two together into a single self-contained HTML file. Pick a theme with `--theme <name>` or `"theme": "<name>"` in `config.json` (the flag wins). The default is `classic`; `terminal` and `neon` also ship with the project.
 
 ## Files of a theme
 
@@ -75,4 +75,6 @@ One marker per section, followed by the decoration for that section. Text before
 
 1. Copy `templates/themes/classic/` to `templates/themes/<name>/`.
 2. Change the palette, tokens, section classes and shapes in `theme.css`; move or replace decoration in `sections.html`; update `theme.json`.
-3. Preview with fake data: `python3 scripts/wrapped.py demo --theme <name> --config config.example.json`, then open `docs/demo/index.html`. Add `?shot=3` to the URL to see one section without animation. Rebuild the demo with `classic` before committing, unless you mean to change the published demo.
+3. Preview with fake data: `python3 scripts/wrapped.py demo --theme <name> --config config.example.json` (add `--lang zh-TW` for Chinese), then open `docs/demo/<name>/index.html` (`classic` writes to `docs/demo/` itself). Add `?shot=3` to the URL to see one section without animation.
+4. Some text uses `--bg` as a color (catchphrase and topic bubbles), so keep `--bg` a plain color. For a gradient, paint it with `background` on the section class, as `neon` does.
+5. List the theme in both READMEs and commit its demo pages.
