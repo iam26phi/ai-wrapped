@@ -5,7 +5,7 @@
   python3 scripts/wrapped.py all                      # this machine, current year
   python3 scripts/wrapped.py all --hosts local,mini   # plus other machines over ssh
   python3 scripts/wrapped.py build                    # rebuild the page after editing story.json
-  python3 scripts/wrapped.py demo                     # a page made from fake data
+  python3 scripts/wrapped.py demo                     # a page made from fake data (docs/demo/)
   python3 scripts/wrapped.py build --theme classic    # pick a look (templates/themes/)
 
 Settings come from config.json (see config.example.json); flags override it.
@@ -96,7 +96,9 @@ def main():
     if args.cmd == 'demo':
         import demo
         stats = demo.fake_stats(cfg['year'])
-        build(cfg, stats, story_path=os.devnull + '.none', out=os.path.join(ROOT, 'docs', 'demo', ('index.html' if cfg['lang'] == 'en' else 'index.%s.html' % cfg['lang'])))
+        name = 'index.html' if cfg['lang'] == 'en' else 'index.%s.html' % cfg['lang']
+        sub = [] if cfg['theme'] == build_mod.DEFAULT_THEME else [cfg['theme']]   # classic: docs/demo/, others: docs/demo/<theme>/
+        build(cfg, stats, story_path=os.devnull + '.none', out=os.path.join(ROOT, 'docs', 'demo', *(sub + [name])))
         return
     if args.cmd in ('all', 'collect'):
         if not collect(cfg): sys.exit('Nothing collected.')

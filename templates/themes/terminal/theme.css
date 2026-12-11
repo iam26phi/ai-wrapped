@@ -1,0 +1,68 @@
+/* Terminal: a phosphor screen. Monospace type, green / amber / ice text on near-black, scanlines, a blinking cursor. */
+:root{
+  --green:#3dff74; --amber:#ffb627; --ice:#6fe3ff; --coral:#ff7a5c; --void:#020503;
+  /* tokens the skeleton reads */
+  --font:ui-monospace,"SF Mono",Menlo,"Cascadia Mono",Consolas,"PingFang TC","Hiragino Sans","Noto Sans Mono CJK TC","Microsoft JhengHei",monospace;
+  --num:ui-monospace,"SF Mono",Menlo,"Cascadia Mono",Consolas,monospace;
+  --page-bg:var(--void);
+  --on-src:#03100a; --on-a:#03100a; --on-b:#03100a;
+  --card-bg:#03120a; --card-fg:#b9ffcb; --card-num:var(--green);
+  --clock-day:#2c7a45; --clock-night:var(--amber); --clock-peak:var(--green); --clock-hi:#ffffff; --clock-label:#b9ffcb;
+}
+section{--bg:#041009;--fg:#b9ffcb;--a:var(--green);--b:var(--amber);--glow:color-mix(in srgb,var(--a) 55%,transparent)}
+.t-green{--bg:#041009;--fg:#b9ffcb;--a:var(--green);--b:var(--amber)}
+.t-amber{--bg:#130c02;--fg:#ffe2a8;--a:var(--amber);--b:var(--green)}
+.t-ice{--bg:#03101a;--fg:#c8f3ff;--a:var(--ice);--b:var(--amber)}
+.t-rose{--bg:#160806;--fg:#ffd7cb;--a:var(--coral);--b:var(--ice)}
+.t-inv{--bg:var(--green);--fg:#03140a;--a:#03140a;--b:#7a2c00;--glow:transparent}
+.t-inv h1 em,.t-inv h2 em,.t-inv p em{background:#03140a;color:var(--green);padding:0 .15em}
+
+/* type: glowing text, a "$ " prompt before each kicker, a block cursor after the cover title */
+h1,h2,blockquote,.mid{text-shadow:0 0 18px var(--glow)}
+/* the digit wheels clip text-shadow, so the big number glows with a filter instead */
+.big{filter:drop-shadow(0 0 14px var(--glow))}
+h1,h2{font-weight:800;letter-spacing:-.03em} .big{letter-spacing:-.06em}
+.kicker{letter-spacing:.08em} .kicker::before{content:"$ ";color:var(--a);opacity:1}
+#coverH::after{content:"";display:inline-block;width:.5em;height:.82em;margin-left:.12em;vertical-align:-.04em;background:var(--a);box-shadow:0 0 16px var(--glow);animation:blink 1.06s steps(1) infinite}
+.read{border-radius:0!important;border:1px dashed color-mix(in srgb,var(--fg) 45%,transparent);background:transparent}
+
+/* scanlines and a soft vignette over every screen */
+section::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45));animation:flick 7s steps(1) infinite}
+.t-inv::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.25))}
+
+/* charts and lists: square corners, block-character bars */
+.months .stack{border-radius:2px}
+.heat i{border-radius:1px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.rank .track,.hab .track{height:12px;border-radius:0;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.rank .track b,.hab .track i{border-radius:0;background:repeating-linear-gradient(90deg,var(--a) 0 7px,transparent 7px 10px);box-shadow:0 0 10px var(--glow)}
+.trio .p{border-radius:3px}
+/* phones: let the detail line wrap instead of pushing the bar off screen */
+@media (max-width:560px){.trio .p{min-width:min(100%,19em)}.trio small{white-space:normal;font-size:11px;letter-spacing:-.03em}}
+.phr div{border-radius:0}
+.chips div{border-radius:0;border-width:2px;border-style:dashed} .chips div:nth-child(-n+3){border-style:solid}
+.list .it{border-left-style:dotted}
+blockquote{border-left-style:double;border-left-width:10px}
+.card{border-radius:2px;border:2px solid var(--a);box-shadow:0 0 0 4px var(--bg),0 0 0 5px color-mix(in srgb,var(--a) 50%,transparent),0 0 40px var(--glow)}
+.card:active{box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--a),0 0 60px var(--glow)}
+.card .tag::before{content:"[ ";color:var(--card-num)} .card .tag::after{content:" ]";color:var(--card-num)}
+.card .g>div{border-top:1px dashed color-mix(in srgb,var(--card-fg) 35%,transparent);padding-top:8px}
+
+/* background shapes (used in sections.html) */
+.floor{left:-30%;right:-30%;bottom:-14%;height:46%;opacity:.16;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;
+  background:linear-gradient(var(--a) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--a) 1px,transparent 1px) 0 0/56px 56px;animation:roll 3.5s linear infinite}
+.cursor{width:4vmin;height:7vmin;background:var(--a);box-shadow:0 0 24px var(--glow);opacity:.85;animation:blink 1.06s steps(1) infinite}
+.glyph{font-family:var(--num);font-weight:800;line-height:.8;color:var(--a);opacity:.09;white-space:pre;letter-spacing:-.06em}
+.dump{font-family:var(--num);font-size:12px;line-height:1.7;color:var(--a);opacity:.16;white-space:pre;overflow:hidden;
+  -webkit-mask:linear-gradient(transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.dump span{display:block;animation:scrollup 18s linear infinite}
+.frame{border:1px dashed var(--a);opacity:.28}
+@keyframes blink{50%{opacity:0}}
+@keyframes roll{to{background-position:0 56px,0 0}}
+@keyframes scrollup{to{transform:translateY(-50%)}}
+@keyframes flick{0%,100%{opacity:1}43%{opacity:.82}44%{opacity:1}71%{opacity:.9}72%{opacity:1}}
+
+/* cover: the catchphrases run along a status line */
+.marq{position:absolute;z-index:1;left:0;right:0;bottom:9vh;background:var(--a);color:var(--bg);font-weight:800;white-space:nowrap;overflow:hidden;padding:.35em 0;font-size:clamp(14px,2.6vw,22px);box-shadow:0 0 30px var(--glow);translate:0 calc(var(--p,0)*-40vh)}
+.marq span{display:inline-block;animation:marq 30s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}

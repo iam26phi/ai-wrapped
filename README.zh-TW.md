@@ -6,7 +6,7 @@
 
 ![screenshot](docs/screenshot.png)
 
-[English](README.md) · 假資料示範頁：[`docs/demo/index.zh-TW.html`](docs/demo/index.zh-TW.html)
+[English](README.md) · 假資料示範頁：[Classic](docs/demo/index.zh-TW.html) · [Terminal](docs/demo/terminal/index.zh-TW.html) · [Neon](docs/demo/neon/index.zh-TW.html)
 
 ## 讀得到哪些工具
 
@@ -60,10 +60,21 @@ python3 scripts/wrapped.py all --hosts local,my-mini,work-laptop
 
 ## 版面
 
-網頁的外觀叫版面（theme）。用 `--theme <名稱>` 或 `config.json` 的 `"theme"` 選，預設是 `classic`。
+網頁的外觀叫版面（theme），內建三套：
+
+| 版面 | 樣子 | 示範頁（假資料） |
+|---|---|---|
+| `classic`（預設） | 大塊鮮豔色、圓體數字、旋轉的圓環與色塊 | [中文](docs/demo/index.zh-TW.html) · [English](docs/demo/index.html) |
+| `terminal` | 老式螢幕：等寬字、黑底綠字與琥珀字、掃描線、閃爍的游標 | [中文](docs/demo/terminal/index.zh-TW.html) · [English](docs/demo/terminal/index.html) |
+| `neon` | 霓虹夜：深色漸層夜空配發光的桃紅、青、金，條紋夕陽與會動的格線地板 | [中文](docs/demo/neon/index.zh-TW.html) · [English](docs/demo/neon/index.html) |
+
+![三套版面](docs/themes.png)
+
+用 `--theme <名稱>` 選，或在 `config.json` 寫 `"theme": "<名稱>"`（兩者都有時以指令為準）。名稱打錯會停下來並列出有哪些版面。換版面只要重新 build，不用重新收集資料。
 
 ```bash
-python3 scripts/wrapped.py build --theme classic
+python3 scripts/wrapped.py build --theme terminal
+python3 scripts/wrapped.py demo --theme neon        # 假資料 -> docs/demo/neon/index.html
 ```
 
 所有版面共用同一份骨架（`templates/base.html`：卡片順序、文字與翻頁邏輯），每套版面只換配色、字型、圖形與動畫。想新增一套，看 [`templates/THEMES.md`](templates/THEMES.md)（英文）。
