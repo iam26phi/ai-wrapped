@@ -54,6 +54,7 @@ Read `data/stats.json` (numbers and candidate lists only; **never open the raw c
 - `text`: optional overrides for any headline. Keys are listed in `templates/base.html` (the `L` table). `<em>` highlights, `<br>` breaks. Placeholders like `{n}` still work.
 - `storyLines`: optional `[["Feb", "first message went to Codex"], …]` for the month chart, max 4.
 - `show.marathon` / `show.first`: only `true` if the user said yes in step 1.
+- `show.habits` (default `true`): the usage-habits card (`habits` in `stats.json`). Turn it off if the user does not want it.
 
 Rules: every number on the page must come from `stats.json`. Be accurate before being flattering. If something looks off (a source with zero messages, a 300-day streak), say so instead of hiding it.
 
@@ -73,6 +74,7 @@ Before the user shares it, remind them what is on the page (topics, and titles/q
 - "Messages you sent" = prompts typed by the user. System notices, background reports, scheduled runs, sub-agents and agent-to-agent prompts are counted as *automated sessions* instead.
 - A session that exists on several machines (synced or opened over ssh) is counted once.
 - Tokens include cache reads, so they are large and are not a bill.
+- Usage habits (`habits` in `stats.json`, per tool: `n` requests, `big` with context over `bigAt`, `rebuild` re-read after a break, `from`/`to` covered days): shares of API requests, not of cost. Claude Code: context = input + cache writes + cache reads > 400K; re-read = same file, > 5 min since the previous request, context ≥ 10K, cache read < half. Codex: `input_tokens` > 150K only. Requests are de-duplicated by `requestId` / `response_id`. Claude Code keeps logs for about 30 days by default, so tell the user the card covers `from`–`to`, not the year. Tools without per-request token logs are left out.
 - Known gaps are printed in the page footer (e.g. Antigravity conversations use an unreadable format; web/mobile chat apps keep no local logs).
 
 ## Adding a source

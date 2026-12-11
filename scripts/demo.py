@@ -42,4 +42,6 @@ def fake_stats(year=2026, seed=7):
                 say=dict(help=1820, please=640, why=410, thanks=96, question=5200, exclaim=900), slash=[['/clear', 210], ['/compact', 64], ['/model', 31]], notes={},
                 phrases=[['continue', 412], ['looks good', 268], ['try again', 190], ['ship it', 141], ['why?', 122], ['explain that simply', 97], ['yes', 88], ['run the tests', 71]],
                 topics=[['refactor', 96], ['deploy', 81], ['tests', 77], ['auth', 52], ['dashboard', 47], ['migration', 41], ['docs', 36], ['billing', 29], ['onboarding', 24], ['search', 22], ['cron', 18], ['cache', 15]],
+                habits=dict(claude={'n': 18432, 'big': 2211, 'bigAt': 400000, 'rebuild': 737, 'from': '%d-11-21' % year, 'to': '%d-12-20' % year},
+                            codex={'n': 6240, 'big': 1067, 'bigAt': 150000, 'from': '%d-03-02' % year, 'to': '%d-12-20' % year}),
                 marathon=None, first=dict(src='claude', date=ds[0], ts=0, text=''))

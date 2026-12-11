@@ -51,7 +51,7 @@ The first build picks catchphrases and topics automatically. To tune the story, 
   "title": "The Orchestrator",
   "phrases": [["continue", 412], ["looks good", 268]],
   "topics": [["Refactoring", 96], ["Deploys", 81]],
-  "show": {"marathon": true, "first": true},
+  "show": {"marathon": true, "first": true, "habits": true},
   "text": {"months_h": "Quiet spring,<br><em>loud</em> summer"}
 }
 ```
@@ -92,6 +92,22 @@ Then ask your agent: “make my AI wrapped for this year”. Other agents can si
 - **Tokens** include cache reads, which is why the number is huge. It is not a bill.
 - **Model ranking** mixes tools that count turns differently. Treat it as a rough order.
 - Filtering machine-written prompts is heuristic. Expect small errors.
+
+### Usage habits
+
+The **usage habits** card shows two shares, counted per API request. Only tools that log token usage for every request can be counted; the others are left off the card rather than estimated.
+
+| Habit | How it is counted | Tools |
+|---|---|---|
+| **Context over 400K** | Context of one request = input + cache writes + cache reads. Share of requests where that is above 400,000 tokens. | Claude Code |
+| **Context over 150K** | Codex logs no separate cache-write count, so this uses the request's `input_tokens` (cached part included) and a 150,000 threshold. | Codex |
+| **Back after a break, all re-read** | Same conversation file, more than 5 minutes since the previous request, at least 10,000 tokens of context, and less than half of it read from cache: the cache had expired and most of the context was processed again. | Claude Code |
+
+- Claude Code writes the same request on several lines and into branched conversation files, so requests are counted once per `requestId`. Codex requests are counted once per `response_id` (older logs: once per usage event).
+- **Denominator: number of requests.** “12%” means 12 of every 100 requests. This needs no price table. A cost-weighted share (what each request would cost at API prices) comes out higher for both habits, because these are the most expensive requests: a long context costs more per request, and a re-read pays the cache-write price instead of the much cheaper cache-read price. So the request share understates how much of the bill they are; read it as “how often”, not “how much”.
+- **Covered period.** The card prints, per tool, the first and last day with per-request records. Claude Code deletes conversation logs after 30 days by default (`cleanupPeriodDays`), so its numbers usually cover the last few weeks or months, not the year. Older sessions recovered from `history.jsonl` have no token data and are not counted.
+- Cache misses within 5 minutes (switching models, compacting a conversation) are not counted as re-reads.
+- Hide the card with `"show": {"habits": false}` in `story.json`.
 
 Tested on macOS. Linux and Windows paths are handled on a best-effort basis; reports and pull requests are welcome.
 

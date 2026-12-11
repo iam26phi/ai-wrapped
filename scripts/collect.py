@@ -45,6 +45,13 @@ stat = C()
 earliest = []  # (ts, src, text[:80])
 longest = [0, None, None]
 seen_uuid = set(); seen_mid = set()
+# usage habits, from per-request token records (README "Usage habits")
+BIG_CTX = dict(claude=400000, codex=150000)   # "very long context" threshold per tool
+IDLE_GAP = 5 * 60          # away for more than 5 minutes ...
+REBUILD_MIN_CTX = 10000    # ... on a context of at least 10K ...
+REBUILD_READ = 0.5         # ... and less than half of it read from cache = rebuilt from scratch
+creq = {}                  # Claude Code: requestId -> (ts, stream, context, cache read)
+habits = {}                # src -> {n, big, bigAt, rebuild, first, last}
 
 CJK = re.compile(r'[一-鿿]+')
 ASC = re.compile(r'[A-Za-z][A-Za-z0-9_\-\.]{2,24}')
@@ -110,6 +117,13 @@ def human(src, ts, text, kind='human'):
     return True
 
 
+def habit_add(src, ts, big, rebuild=None):
+    h = habits.setdefault(src, dict(n=0, big=0, bigAt=BIG_CTX[src], first=ts, last=ts))
+    h['n'] += 1; h['big'] += bool(big)
+    if rebuild is not None: h['rebuild'] = h.get('rebuild', 0) + bool(rebuild)
+    h['first'] = min(h['first'], ts); h['last'] = max(h['last'], ts)
+
+
 def active_minutes(tss, gap=300):
     tss = sorted(tss); a = 0.0
     for x, y in zip(tss, tss[1:]):
@@ -128,6 +142,27 @@ def claude_text(content):
                 if b.get('type') == 'text': out.append(b.get('text') or '')
         return '\n'.join(out)
     return None
+
+def claude_req(d, msg, ts, fp):
+    """One API request. The same request repeats on several lines and in branched files: keep one per requestId."""
+    us = msg.get('usage'); model = msg.get('model') or ''
+    if not us or not model.startswith('claude'): return
+    rid = d.get('requestId') or msg.get('id') or '%s:%s' % (fp, d.get('uuid'))
+    read = us.get('cache_read_input_tokens') or 0
+    ctx = (us.get('input_tokens') or 0) + (us.get('cache_creation_input_tokens') or 0) + read
+    creq[rid] = (ts, (fp, d.get('sessionId')), ctx, read)
+
+
+def claude_habits():
+    streams = collections.defaultdict(list)
+    for r in creq.values(): streams[r[1]].append(r)
+    for rs in streams.values():
+        rs.sort(key=lambda r: r[0]); prev = None
+        for ts, _, ctx, read in rs:
+            rebuild = prev is not None and ts - prev > IDLE_GAP and ctx >= REBUILD_MIN_CTX and read < ctx * REBUILD_READ
+            habit_add('claude', ts, ctx > BIG_CTX['claude'], rebuild)
+            prev = ts
+
 
 CMD = re.compile(r'<command-name>(/?[^<]+)</command-name>')
 CHAN = re.compile(r'^<channel source="(\w+)"[^>]*>\s*(.*?)\s*</channel>\s*$', re.S)
@@ -197,7 +232,7 @@ def scan_claude():
             else:
                 msg = d.get('message') or {}
                 mid = msg.get('id')
-                tss.append(ts)
+                tss.append(ts); claude_req(d, msg, ts, fp)
                 for b in msg.get('content') or []:
                     if isinstance(b, dict) and b.get('type') == 'tool_use':
                         tools['claude'][b.get('name')] += 1
@@ -216,7 +251,7 @@ def scan_claude():
         rec['models'] = dict(rec['models'])
         sessions.append(rec)
     # 子代理檔：只算 token 與回合
-    for fp in set(subs):
+    for fp in sorted(set(subs)):
         if any(p in SKIP_IDS for p in fp.split(os.sep)): continue
         try: f = open(fp, 'r', errors='replace')
         except Exception: continue
@@ -228,6 +263,7 @@ def scan_claude():
             ts = ts_of(d.get('timestamp'))
             if ts is None or not (Y0 <= ts < Y1): continue
             msg = d.get('message') or {}
+            claude_req(d, msg, ts, fp)
             for b in msg.get('content') or []:
                 if isinstance(b, dict) and b.get('type') == 'tool_use': tools['claude'][b.get('name')] += 1
             mid = msg.get('id')
@@ -238,6 +274,7 @@ def scan_claude():
             stat['claude:sub_tok_in'] += us.get('input_tokens') or 0; stat['claude:sub_tok_out'] += us.get('output_tokens') or 0
             stat['claude:sub_tok_cr'] += us.get('cache_read_input_tokens') or 0; stat['claude:sub_tok_cw'] += us.get('cache_creation_input_tokens') or 0
         f.close()
+    claude_habits()
     # 已刪掉的舊對話：用輸入歷史補
     hp = os.path.join(HOME, '.claude', 'history.jsonl')
     if os.path.exists(hp):
@@ -270,7 +307,7 @@ def scan_codex():
             for n in fn:
                 if n.endswith('.jsonl') or n.endswith('.jsonl.zst'): files.append(os.path.join(dp, n))
     zstd = shutil.which('zstd') or '/opt/homebrew/bin/zstd'
-    seen = set()
+    seen = set(); seen_resp = set()
     for fp in files:
         base = os.path.basename(fp).replace('.zst', '')
         if base in seen or 'c:' + base in SKIP_IDS: continue
@@ -286,6 +323,7 @@ def scan_codex():
         rec = dict(src='codex', host=HOST, id=base[-17:-6], n_user=0, n_asst=0, tok=[0, 0, 0, 0], title=None, cwd=None, entry=None,
                    models=C(), cost=0, la=0, lr=0)
         tss = []; ev_users = []; ri_users = []; tot = None; model = None
+        rq_new = []; rq_old = []   # per-request usage: token_usage_record (newer logs) or token_count.last_token_usage (older)
         for line in f:
             if '"encrypted_content"' in line[:300] or len(line) > 400000 and '"token_count"' not in line[:300]:
                 if '"user' not in line[:400] and '"User' not in line[:600]: continue
@@ -305,6 +343,9 @@ def scan_codex():
                 if rec['cwd'] is None: rec['cwd'] = p.get('cwd')
                 continue
             if ts is None: continue
+            if t == 'token_usage_record':
+                if Y0 <= ts < Y1: rq_new.append((p.get('response_id') or (base, d.get('ordinal')), ts, (p.get('usage') or {}).get('input_tokens') or 0))
+                continue
             if t == 'event_msg':
                 if pt == 'user_message':
                     ev_users.append((ts, p.get('message') or ''))
@@ -315,6 +356,8 @@ def scan_codex():
                 elif pt == 'token_count':
                     info = p.get('info') or {}
                     if info.get('total_token_usage'): tot = info['total_token_usage']
+                    lu = info.get('last_token_usage')
+                    if lu and Y0 <= ts < Y1: rq_old.append(((base, (info.get('total_token_usage') or {}).get('total_tokens')), ts, lu.get('input_tokens') or 0))
                 elif pt == 'thread_settings_applied':
                     model = (p.get('thread_settings') or {}).get('model') or model
                 elif pt in ('agent_message', 'task_complete'):
@@ -337,6 +380,9 @@ def scan_codex():
                     else:
                         tools['codex'][name] += 1
         f.close()
+        for key, ts, inp in rq_new or rq_old:
+            if key in seen_resp: continue
+            seen_resp.add(key); habit_add('codex', ts, inp > BIG_CTX['codex'])
         users = ev_users or ri_users
         auto = rec['entry'] not in (None, 'codex_cli_rs', 'codex-tui', 'Codex Desktop', 'codex_vscode', 'cli', 'vscode')
         for ts, txt in users:
@@ -658,5 +704,5 @@ for name, fn in (('claude', scan_claude), ('codex', scan_codex), ('hermes', scan
 out = dict(host=HOST, year=ARGS.year, tz=_off, version=1, sessions=sessions, day={k: dict(v) for k, v in day.items()}, hour={k: dict(v) for k, v in hour.items()},
            aiday={k: dict(v) for k, v in aiday.items()}, ngram=ngram.most_common(6000), words=words.most_common(800), wgram=wgram.most_common(1500),
            shorts=shorts.most_common(300), prefix=prefix.most_common(200), slash=slash.most_common(100),
-           tools={k: v.most_common(60) for k, v in tools.items()}, stat=dict(stat), ids=IDS, earliest=earliest, longest=longest)
+           tools={k: v.most_common(60) for k, v in tools.items()}, stat=dict(stat), habits=habits, ids=IDS, earliest=earliest, longest=longest)
 json.dump(out, sys.stdout, ensure_ascii=False)
