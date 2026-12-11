@@ -386,8 +386,8 @@ const bigS=n=>{const[v,u]=big(n);return(u&&v<100?v.toFixed(1):fmt(v))+u};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mon=i=>lang==='zh'?(i+1)+' 月':MON[i];
 const md=s=>{const[,m,d]=s.split('-');return lang==='zh'?(+m)+'/'+(+d):MON[m-1]+' '+(+d)};
-const NAMES=Object.assign({hermes:'Hermes',claude:'Claude Code',codex:'Codex',openclaw:'OpenClaw',cursor:'Cursor',opencode:'opencode'},D.srcNames||{});
-const COLS=Object.assign({hermes:'#ffdf3d',claude:'#ff6a3d',codex:'#39d5ff',openclaw:'#ff9bd2',cursor:'#b79bff',opencode:'#7af0bf'},THEME.sourceColors||{}),XCOL=THEME.extraColors||['#9be564','#ffa94d','#74c0fc','#e599f7'];
+const NAMES=Object.assign({hermes:'Hermes',claude:'Claude Code',codex:'Codex',openclaw:'OpenClaw',cursor:'Cursor',opencode:'opencode',antigravity:'Antigravity'},D.srcNames||{});
+const COLS=Object.assign({hermes:'#ffdf3d',claude:'#ff6a3d',codex:'#39d5ff',openclaw:'#ff9bd2',cursor:'#b79bff',opencode:'#7af0bf',antigravity:'#9be564'},THEME.sourceColors||{}),XCOL=THEME.extraColors||['#9be564','#ffa94d','#74c0fc','#e599f7'];
 const SRC=k=>[NAMES[k]||k,COLS[k]||XCOL[D.srcs.indexOf(k)%XCOL.length]];
 document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
 // 沒資料的卡片先拿掉

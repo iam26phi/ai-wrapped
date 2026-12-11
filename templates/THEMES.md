@@ -61,7 +61,7 @@ One marker per section, followed by the decoration for that section. Text before
 }
 ```
 
-`confetti` colors the confetti. `sourceColors` overrides the color of a tool (keys: `claude codex cursor hermes openclaw opencode`); `extraColors` is used for tools without a color. All keys are optional.
+`confetti` colors the confetti. `sourceColors` overrides the color of a tool (keys: `claude codex cursor hermes openclaw opencode antigravity`); `extraColors` is used for tools without a color. All keys are optional.
 
 ## Rules
 

@@ -12,13 +12,13 @@ Your year with AI agents, as a Wrapped-style page.
 
 | Tool | Where | Notes |
 |---|---|---|
-| Claude Code | `~/.claude/projects`, `~/.claude/history.jsonl` | sub-agents counted as automated |
+| Claude Code | `~/.claude/projects`, `~/.claude/history.jsonl` | sub-agents counted as automated; Cowork sessions in the Claude desktop app (`local-agent-mode-sessions`) are counted here too |
 | Codex | `~/.codex/sessions` | `.jsonl` and `.jsonl.zst` (needs `zstd` for the latter) |
 | Hermes | `~/.hermes/state.db` and profiles | |
 | OpenClaw | `~/.openclaw/agents/*/sessions`, `lcm.db` | |
 | Cursor | `state.vscdb`, `~/.cursor/projects/*/agent-transcripts` | usually no token counts |
 | opencode | `~/.local/share/opencode/opencode.db` | |
-| Antigravity | counted only | binary format, listed in the footer |
+| Antigravity | `~/.gemini/antigravity*/brain/*/.system_generated/logs/transcript_full.jsonl` | conversations with no prompt in the app's `history.jsonl` (run from scripts) count as automated; older conversations without a transcript are only counted, in the footer |
 
 Web and mobile chat apps (ChatGPT, Claude.ai…) keep no readable local logs and are not included.
 
@@ -110,11 +110,11 @@ The **usage habits** card shows two shares, counted per API request. Only tools 
 
 | Habit | How it is counted | Tools |
 |---|---|---|
-| **Context over 400K** | Context of one request = input + cache writes + cache reads. Share of requests where that is above 400,000 tokens. | Claude Code |
+| **Context over 400K** | Context of one request = input + cache writes + cache reads. Share of requests where that is above 400,000 tokens. Antigravity logs no cache writes, so its context is input + cache reads. | Claude Code, Antigravity |
 | **Context over 150K** | Codex logs no separate cache-write count, so this uses the request's `input_tokens` (cached part included) and a 150,000 threshold. | Codex |
-| **Back after a break, all re-read** | Same conversation file, more than 5 minutes since the previous request, at least 10,000 tokens of context, and less than half of it read from cache: the cache had expired and most of the context was processed again. | Claude Code |
+| **Back after a break, all re-read** | Same conversation file, more than 5 minutes since the previous request, at least 10,000 tokens of context, and less than half of it read from cache: the cache had expired and most of the context was processed again. | Claude Code, Antigravity |
 
-- Claude Code writes the same request on several lines and into branched conversation files, so requests are counted once per `requestId`. Codex requests are counted once per `response_id` (older logs: once per usage event).
+- Claude Code writes the same request on several lines and into branched conversation files, so requests are counted once per `requestId`. Codex requests are counted once per `response_id` (older logs: once per usage event). Antigravity requests are counted once per step of the transcript.
 - **Denominator: number of requests.** “12%” means 12 of every 100 requests. This needs no price table. A cost-weighted share (what each request would cost at API prices) comes out higher for both habits, because these are the most expensive requests: a long context costs more per request, and a re-read pays the cache-write price instead of the much cheaper cache-read price. So the request share understates how much of the bill they are; read it as “how often”, not “how much”.
 - **Covered period.** The card prints, per tool, the first and last day with per-request records. Claude Code deletes conversation logs after 30 days by default (`cleanupPeriodDays`), so its numbers usually cover the last few weeks or months, not the year. Older sessions recovered from `history.jsonl` have no token data and are not counted.
 - Cache misses within 5 minutes (switching models, compacting a conversation) are not counted as re-reads.

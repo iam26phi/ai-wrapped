@@ -2,6 +2,6 @@
   "label": "Neon",
   "description": "A night drive: glowing pink, cyan and gold on deep gradient skies, a striped sun and a moving grid floor.",
   "confetti": ["#ff3df0", "#2ef9ff", "#ffe14d", "#a98bff", "#ff8a3d", "#ffffff"],
-  "sourceColors": {"claude": "#ff3df0", "codex": "#2ef9ff", "cursor": "#ffe14d", "hermes": "#a98bff", "openclaw": "#ff8a3d", "opencode": "#8dff6a"},
+  "sourceColors": {"claude": "#ff3df0", "codex": "#2ef9ff", "cursor": "#ffe14d", "hermes": "#a98bff", "openclaw": "#ff8a3d", "opencode": "#8dff6a", "antigravity": "#7fd0ff"},
   "extraColors": ["#ff9fd8", "#8dff6a", "#7fd0ff", "#ffc46b"]
 }

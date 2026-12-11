@@ -12,13 +12,13 @@
 
 | 工具 | 位置 | 備註 |
 |---|---|---|
-| Claude Code | `~/.claude/projects`、`~/.claude/history.jsonl` | 子代理算「自動」 |
+| Claude Code | `~/.claude/projects`、`~/.claude/history.jsonl` | 子代理算「自動」；Claude 桌面版的 Cowork 對話（`local-agent-mode-sessions`）也算在這裡 |
 | Codex | `~/.codex/sessions` | 壓縮檔需要裝 `zstd` |
 | Hermes | `~/.hermes/state.db` 與各分身 | |
 | OpenClaw | `~/.openclaw/agents/*/sessions`、`lcm.db` | |
 | Cursor | `state.vscdb`、`~/.cursor/projects/*/agent-transcripts` | 多半沒有 token 數 |
 | opencode | `~/.local/share/opencode/opencode.db` | |
-| Antigravity | 只數段數 | 內容是二進位格式，列在頁尾 |
+| Antigravity | `~/.gemini/antigravity*/brain/*/.system_generated/logs/transcript_full.jsonl` | App 的 `history.jsonl` 裡沒有輸入紀錄的對話（由腳本執行）算「自動」；沒有文字紀錄的舊對話只數段數，列在頁尾 |
 
 ChatGPT、Claude.ai 這類網頁與手機 App 在本機沒有可讀的紀錄，不在範圍內。
 
@@ -110,11 +110,11 @@ git clone https://github.com/iam26phi/ai-wrapped ~/.claude/skills/ai-wrapped
 
 | 項目 | 怎麼算 | 工具 |
 |---|---|---|
-| **上下文超過 40 萬** | 一次請求的上下文＝input＋寫快取＋讀快取；超過 400,000 token 的請求占比。 | Claude Code |
+| **上下文超過 40 萬** | 一次請求的上下文＝input＋寫快取＋讀快取；超過 400,000 token 的請求占比。Antigravity 沒有記寫快取，上下文＝input＋讀快取。 | Claude Code、Antigravity |
 | **上下文超過 15 萬** | Codex 沒有分開記寫快取，所以用該次請求的 `input_tokens`（已含快取部分），門檻 150,000。 | Codex |
-| **離開一陣子回來、整段重算** | 同一份對話檔、距上一次請求超過 5 分鐘、上下文至少 10,000、讀快取不到一半：快取已過期，大半內容重新處理。 | Claude Code |
+| **離開一陣子回來、整段重算** | 同一份對話檔、距上一次請求超過 5 分鐘、上下文至少 10,000、讀快取不到一半：快取已過期，大半內容重新處理。 | Claude Code、Antigravity |
 
-- Claude Code 的同一次請求會出現在好幾行、也會出現在分支出去的對話檔，所以以 `requestId` 去重。Codex 以 `response_id` 去重（舊版紀錄以每筆用量事件計）。
+- Claude Code 的同一次請求會出現在好幾行、也會出現在分支出去的對話檔，所以以 `requestId` 去重。Codex 以 `response_id` 去重（舊版紀錄以每筆用量事件計）。Antigravity 以對話紀錄的每一步計一次。
 - **分母是請求次數**：「12%」＝每 100 次請求有 12 次。這樣不需要價格表。如果改用花費加權（照 API 牌價算每次請求多少錢），兩項都會更高，因為這正是最貴的請求：上下文長，每次就貴；整段重算付的是寫快取的價錢，而不是便宜很多的讀快取價。所以請求占比會低估它們在帳單裡的份量，請讀成「多常發生」，不是「花了多少」。
 - **涵蓋期間**：卡片上每個工具都寫出有逐次紀錄的第一天與最後一天。Claude Code 預設 30 天後刪除對話紀錄（`cleanupPeriodDays`），所以它的數字通常只涵蓋最近幾週或幾個月，不是全年。從 `history.jsonl` 補回的舊對話沒有 token 資料，不算在內。
 - 5 分鐘內的快取失效（換模型、壓縮對話）不算整段重算。

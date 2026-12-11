@@ -46,7 +46,7 @@ earliest = []  # (ts, src, text[:80])
 longest = [0, None, None]
 seen_uuid = set(); seen_mid = set()
 # usage habits, from per-request token records (README "Usage habits")
-BIG_CTX = dict(claude=400000, codex=150000)   # "very long context" threshold per tool
+BIG_CTX = dict(claude=400000, codex=150000, antigravity=400000)   # "very long context" threshold per tool
 IDLE_GAP = 5 * 60          # away for more than 5 minutes ...
 REBUILD_MIN_CTX = 10000    # ... on a context of at least 10K ...
 REBUILD_READ = 0.5         # ... and less than half of it read from cache = rebuilt from scratch
@@ -169,9 +169,16 @@ CHAN = re.compile(r'^<channel source="(\w+)"[^>]*>\s*(.*?)\s*</channel>\s*$', re
 
 
 def scan_claude():
-    root = os.path.join(HOME, '.claude', 'projects')
-    files = glob.glob(os.path.join(root, '*', '*.jsonl'))
-    subs = glob.glob(os.path.join(root, '*', '*', 'subagents', '*.jsonl')) + glob.glob(os.path.join(root, '*', '*', '*', '*.jsonl'))
+    # Claude Code, plus Cowork in the Claude desktop app (same log format, one Claude Code folder per Cowork session)
+    roots = [os.path.join(HOME, '.claude', 'projects')]
+    desk = [os.path.join(HOME, 'Library', 'Application Support', 'Claude')]
+    if os.environ.get('APPDATA'): desk.append(os.path.join(os.environ['APPDATA'], 'Claude'))
+    for base in desk:
+        roots += glob.glob(os.path.join(base, 'local-agent-mode-sessions', '*', '*', '*', '.claude', 'projects'))
+    files = []; subs = []
+    for root in roots:
+        files += glob.glob(os.path.join(root, '*', '*.jsonl'))
+        subs += glob.glob(os.path.join(root, '*', '*', 'subagents', '*.jsonl')) + glob.glob(os.path.join(root, '*', '*', '*', '*.jsonl'))
     stat['claude:subagent_files'] += len(set(subs))
     known = set()
     for fp in files:
@@ -224,7 +231,7 @@ def scan_claude():
                     txt = mc.group(2); stat['claude:via_' + mc.group(1)] += 1
                 elif txt.startswith('<') or txt.startswith('Caveat:') or txt.startswith('[Request interrupted') or txt.startswith('This session is being continued'):
                     stat['claude:sys_user'] += 1; continue
-                if d.get('entrypoint') not in (None, 'cli', 'claude-desktop', 'claude-vscode') and kind == 'human':
+                if d.get('entrypoint') not in (None, 'cli', 'claude-desktop', 'claude-vscode', 'local-agent') and kind == 'human':
                     kind = 'auto'
                 if human('claude', ts, txt, kind):
                     rec['n_user'] += 1; tss.append(ts)
@@ -687,10 +694,81 @@ def scan_opencode():
     con.close()
 
 
-# ---------------- Antigravity（內容是二進位格式，只數段數） ----------------
+# ---------------- Antigravity ----------------
+# Newer versions keep a readable transcript per conversation in brain/<id>/.system_generated/logs/.
+# Conversations without one (older format) are only counted and listed in the footer.
+AGY_REQ = re.compile(r'<USER_REQUEST>\s*(.*?)\s*</USER_REQUEST>', re.S)
+
+def num(x):
+    try: return int(x or 0)
+    except Exception: return 0
+
 def scan_antigravity():
+    readable = set()
+    for root in sorted(glob.glob(os.path.join(HOME, '.gemini', 'antigravity*'))):
+        typed = set()   # conversations with prompts typed in the interactive app; the rest were run headless (scripts, -p)
+        hp = os.path.join(root, 'history.jsonl')
+        if os.path.exists(hp):
+            for line in open(hp, errors='replace'):
+                try: d = json.loads(line)
+                except Exception: continue
+                if not isinstance(d, dict): continue
+                if d.get('conversationId'): typed.add(d['conversationId'])
+                ts = ts_of(d.get('timestamp'))
+                if d.get('type') == 'slash_command' and ts is not None and Y0 <= ts < Y1:
+                    slash[(d.get('display') or '').split(' ')[0]] += 1
+        for cdir in sorted(glob.glob(os.path.join(root, 'brain', '*'))):
+            logs = os.path.join(cdir, '.system_generated', 'logs')
+            fp = os.path.join(logs, 'transcript_full.jsonl')
+            if not os.path.exists(fp): fp = os.path.join(logs, 'transcript.jsonl')
+            if not os.path.exists(fp): continue
+            cid = os.path.basename(cdir); readable.add(cid)
+            if 'g:' + cid in SKIP_IDS: stat['antigravity:dup_skipped'] += 1; continue
+            rec = dict(src='antigravity', host=HOST, id=cid[:8], n_user=0, n_asst=0, tok=[0, 0, 0, 0], title=None, cwd=None,
+                       entry='app' if cid in typed else 'headless', models=C(), cost=0, la=0, lr=0)
+            tss = []; us = []; reqs = []; seen = set(); model = None
+            try: f = open(fp, 'r', errors='replace')
+            except Exception: continue
+            for line in f:
+                try: d = json.loads(line)
+                except Exception: continue
+                if not isinstance(d, dict): continue
+                ts = ts_of(d.get('created_at'))
+                if ts is None or not (Y0 <= ts < Y1): continue
+                key = d.get('step_index')
+                if key is not None:
+                    if key in seen: continue
+                    seen.add(key)
+                t = d.get('type'); model = d.get('model') or model
+                if t == 'USER_INPUT' and d.get('source') == 'USER_EXPLICIT':
+                    txt = d.get('content') or ''
+                    m = AGY_REQ.search(txt)
+                    us.append((ts, m.group(1) if m else txt)); tss.append(ts)
+                elif d.get('source') == 'MODEL' or 'input_tokens' in d:
+                    tss.append(ts)
+                    if t == 'PLANNER_RESPONSE':
+                        rec['n_asst'] += 1; aiday['antigravity'][dkey(ts)] += 1
+                        if model: rec['models'][model] += 1
+                        for x in d.get('tool_calls') or []:
+                            if isinstance(x, dict) and x.get('name'): tools['antigravity'][x['name']] += 1
+                if 'input_tokens' in d:   # one model request
+                    inp = num(d.get('input_tokens')); read = num(d.get('cache_read_tokens'))
+                    rec['tok'][0] += inp; rec['tok'][1] += num(d.get('output_tokens')); rec['tok'][2] += read
+                    reqs.append((ts, inp + read, read))
+            f.close()
+            if not tss: continue
+            IDS.append('g:' + cid)
+            for ts, txt in us:
+                if human('antigravity', ts, txt, 'human' if cid in typed else 'auto'): rec['n_user'] += 1
+            reqs.sort(); prev = None
+            for ts, ctx, read in reqs:
+                rebuild = prev is not None and ts - prev > IDLE_GAP and ctx >= REBUILD_MIN_CTX and read < ctx * REBUILD_READ
+                habit_add('antigravity', ts, ctx > BIG_CTX['antigravity'], rebuild)
+                prev = ts
+            rec['models'] = dict(rec['models']); rec['start'] = min(tss); rec['end'] = max(tss); rec['active_min'] = active_minutes(tss)
+            sessions.append(rec)
     fs = glob.glob(os.path.join(HOME, '.gemini', 'antigravity*', 'conversations', '*.db'))
-    stat['antigravity:conversations'] += sum(1 for f in fs if Y0 <= os.path.getmtime(f) < Y1)
+    stat['antigravity:conversations'] += sum(1 for f in fs if os.path.basename(f)[:-3] not in readable and Y0 <= os.path.getmtime(f) < Y1)
 
 
 for name, fn in (('claude', scan_claude), ('codex', scan_codex), ('hermes', scan_hermes), ('openclaw', scan_openclaw), ('cursor', scan_cursor), ('opencode', scan_opencode), ('antigravity', scan_antigravity)):

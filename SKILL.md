@@ -1,6 +1,6 @@
 ---
 name: ai-wrapped
-description: Build a Spotify-Wrapped-style year-in-review web page from the user's own AI agent conversation logs (Claude Code, Codex, Hermes, OpenClaw, Cursor, opencode). Use when the user asks for an "AI wrapped", a yearly recap / review of their AI chats, "年度複盤", "AI 年度回顧", or wants stats about how they used AI agents this year. Read-only, runs locally, nothing is uploaded.
+description: Build a Spotify-Wrapped-style year-in-review web page from the user's own AI agent conversation logs (Claude Code, Codex, Hermes, OpenClaw, Cursor, opencode, Antigravity). Use when the user asks for an "AI wrapped", a yearly recap / review of their AI chats, "年度複盤", "AI 年度回顧", or wants stats about how they used AI agents this year. Read-only, runs locally, nothing is uploaded.
 ---
 
 # ai-wrapped
@@ -75,8 +75,8 @@ Before the user shares it, remind them what is on the page (topics, and titles/q
 - "Messages you sent" = prompts typed by the user. System notices, background reports, scheduled runs, sub-agents and agent-to-agent prompts are counted as *automated sessions* instead.
 - A session that exists on several machines (synced or opened over ssh) is counted once.
 - Tokens include cache reads, so they are large and are not a bill.
-- Usage habits (`habits` in `stats.json`, per tool: `n` requests, `big` with context over `bigAt`, `rebuild` re-read after a break, `from`/`to` covered days): shares of API requests, not of cost. Claude Code: context = input + cache writes + cache reads > 400K; re-read = same file, > 5 min since the previous request, context ≥ 10K, cache read < half. Codex: `input_tokens` > 150K only. Requests are de-duplicated by `requestId` / `response_id`. Claude Code keeps logs for about 30 days by default, so tell the user the card covers `from`–`to`, not the year. Tools without per-request token logs are left out.
-- Known gaps are printed in the page footer (e.g. Antigravity conversations use an unreadable format; web/mobile chat apps keep no local logs).
+- Usage habits (`habits` in `stats.json`, per tool: `n` requests, `big` with context over `bigAt`, `rebuild` re-read after a break, `from`/`to` covered days): shares of API requests, not of cost. Claude Code: context = input + cache writes + cache reads > 400K; re-read = same file, > 5 min since the previous request, context ≥ 10K, cache read < half. Codex: `input_tokens` > 150K only. Antigravity: context = input + cache reads (no cache writes logged), same 400K and re-read rules as Claude Code. Requests are de-duplicated by `requestId` / `response_id`. Claude Code keeps logs for about 30 days by default, so tell the user the card covers `from`–`to`, not the year. Tools without per-request token logs are left out.
+- Known gaps are printed in the page footer (e.g. older Antigravity conversations without a readable transcript; web/mobile chat apps keep no local logs).
 
 ## Adding a source
 
