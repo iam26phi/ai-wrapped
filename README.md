@@ -4,9 +4,9 @@ Your year with AI agents, as a Wrapped-style page.
 
 `ai-wrapped` reads the conversation logs your coding agents already keep on your machines and turns them into one animated, self-contained HTML page: how many messages you sent, when you sent them, which agent you talked to most, how many sessions the AI started on its own, your catchphrases, and more.
 
-![screenshot](docs/screenshot.png)
+![ai-wrapped in its three themes, with fake data](docs/ai-wrapped.gif)
 
-[繁體中文說明](README.zh-TW.md) · Demo pages with fake data: [Classic](docs/demo/index.html) · [Terminal](docs/demo/terminal/index.html) · [Neon](docs/demo/neon/index.html)
+**[Try the demo](https://iam26phi.github.io/ai-wrapped/demo/)** (fake data) · [Terminal](https://iam26phi.github.io/ai-wrapped/demo/terminal/) · [Neon](https://iam26phi.github.io/ai-wrapped/demo/neon/) · [繁體中文說明](README.zh-TW.md)
 
 ## What it reads
 
@@ -64,9 +64,9 @@ The look of the page is a theme. Three come with it:
 
 | Theme | Look | Demo (fake data) |
 |---|---|---|
-| `classic` (default) | Bold flat colors, rounded numbers, spinning rings and blobs | [en](docs/demo/index.html) · [zh-TW](docs/demo/index.zh-TW.html) |
-| `terminal` | A phosphor screen: monospace type, green and amber text on black, scanlines, a blinking cursor | [en](docs/demo/terminal/index.html) · [zh-TW](docs/demo/terminal/index.zh-TW.html) |
-| `neon` | A night drive: glowing pink, cyan and gold on deep gradient skies, a striped sun, a moving grid floor | [en](docs/demo/neon/index.html) · [zh-TW](docs/demo/neon/index.zh-TW.html) |
+| `classic` (default) | Bold flat colors, rounded numbers, spinning rings and blobs | [en](https://iam26phi.github.io/ai-wrapped/demo/) · [zh-TW](https://iam26phi.github.io/ai-wrapped/demo/index.zh-TW.html) |
+| `terminal` | A phosphor screen: monospace type, green and amber text on black, scanlines, a blinking cursor | [en](https://iam26phi.github.io/ai-wrapped/demo/terminal/) · [zh-TW](https://iam26phi.github.io/ai-wrapped/demo/terminal/index.zh-TW.html) |
+| `neon` | A night drive: glowing pink, cyan and gold on deep gradient skies, a striped sun, a moving grid floor | [en](https://iam26phi.github.io/ai-wrapped/demo/neon/) · [zh-TW](https://iam26phi.github.io/ai-wrapped/demo/neon/index.zh-TW.html) |
 
 ![The three themes](docs/themes.png)
 
