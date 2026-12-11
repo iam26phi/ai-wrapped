@@ -51,7 +51,7 @@ Read `data/stats.json` (numbers and candidate lists only; **never open the raw c
 - `phrases` (up to 8): the user's real catchphrases. Choose from `candidates.shorts` (whole short messages), `candidates.grams` (frequent CJK fragments) and `candidates.wgrams` (frequent English word pairs). Keep the counts exactly as given. Skip fragments that are file paths, code, or boilerplate pasted by tools.
 - `topics` (up to 12): group `candidates.titleTerms` into human topics. Use the count of the term you kept; do not add counts you cannot back up.
 - `title`: a 2–5 word title that fits the numbers (many automated sessions → a conductor; late nights → a night owl…). Use `\n` for a line break.
-- `text`: optional overrides for any headline. Keys are listed in `templates/wrapped.html` (the `L` table). `<em>` highlights, `<br>` breaks. Placeholders like `{n}` still work.
+- `text`: optional overrides for any headline. Keys are listed in `templates/base.html` (the `L` table). `<em>` highlights, `<br>` breaks. Placeholders like `{n}` still work.
 - `storyLines`: optional `[["Feb", "first message went to Codex"], …]` for the month chart, max 4.
 - `show.marathon` / `show.first`: only `true` if the user said yes in step 1.
 

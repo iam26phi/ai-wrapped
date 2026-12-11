@@ -6,30 +6,17 @@
 <meta name="robots" content="noindex">
 <title>AI Wrapped</title>
 <style>
-:root{
-  --ink:#120e1c; --cream:#fff4e0; --red:#ff4a2e; --yellow:#ffdf3d; --blue:#2a36ff; --mint:#7af0bf; --pink:#ff9bd2; --violet:#7b3cff;
-  
-  --num: ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","PingFang TC",sans-serif;
-}
+/* ===== Shared skeleton styles. Colors and fonts come from the theme's tokens (see templates/THEMES.md). ===== */
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--ink)}
-body{font-family:-apple-system,"Segoe UI","PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-section{--bg:var(--ink);--fg:var(--cream);--a:var(--yellow);--b:var(--red);
-  min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;background:var(--page-bg)}
+body{font-family:var(--font);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
   display:flex;align-items:center;justify-content:center;padding:max(64px,8vh) 28px max(56px,7vh);background:var(--bg);color:var(--fg)}
-.t-red{--bg:var(--red);--fg:#1a0a05;--a:var(--yellow);--b:var(--cream)}
-.t-yellow{--bg:var(--yellow);--fg:#17130a;--a:var(--red);--b:var(--blue)}
-.t-blue{--bg:var(--blue);--fg:var(--cream);--a:var(--yellow);--b:var(--pink)}
-.t-mint{--bg:var(--mint);--fg:#08231a;--a:var(--blue);--b:var(--red)}
-.t-pink{--bg:var(--pink);--fg:#2a0b22;--a:var(--blue);--b:var(--yellow)}
-.t-cream{--bg:var(--cream);--fg:var(--ink);--a:var(--red);--b:var(--blue)}
-.t-violet{--bg:var(--violet);--fg:var(--cream);--a:var(--mint);--b:var(--yellow)}
 .inner{position:relative;z-index:2;width:100%;max-width:780px}
 .kicker{font-size:clamp(14px,2.2vw,18px);font-weight:800;letter-spacing:.18em;opacity:.8;margin-bottom:18px}
 h1{font-size:clamp(44px,10.5vw,112px);font-weight:900;line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(30px,6.2vw,60px);font-weight:900;line-height:1.14;letter-spacing:-.01em}
 h2 em,h1 em,p em{font-style:normal;color:var(--a)}
-.t-yellow em,.t-mint em,.t-pink em,.t-cream em{color:var(--a)}
 p.lead{font-size:clamp(17px,2.7vw,24px);font-weight:700;line-height:1.55;margin-top:20px;max-width:30em}
 p.note{font-size:clamp(13px,1.8vw,15px);font-weight:600;opacity:.66;margin-top:18px;line-height:1.6}
 .big{font-family:var(--num);font-weight:900;font-size:clamp(84px,21vw,220px);line-height:.88;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:10px 0 6px -4px}
@@ -42,16 +29,8 @@ p.note{font-size:clamp(13px,1.8vw,15px);font-weight:600;opacity:.66;margin-top:1
 section.on .inner>*{opacity:1;transform:none}
 section.on .inner>*:nth-child(2){transition-delay:.12s} section.on .inner>*:nth-child(3){transition-delay:.26s}
 section.on .inner>*:nth-child(4){transition-delay:.42s} section.on .inner>*:nth-child(5){transition-delay:.58s} section.on .inner>*:nth-child(6){transition-delay:.74s}
-/* 背景圖形 */
+/* 背景圖形：.shape 是視差的掛點，形狀本身由外觀定義 */
 .shape{position:absolute;z-index:1;pointer-events:none}
-.ring{border-radius:50%;background:repeating-radial-gradient(circle,var(--a) 0 14px,transparent 14px 34px);animation:spin 60s linear infinite;opacity:.9}
-.stripe{background:repeating-linear-gradient(135deg,var(--b) 0 18px,transparent 18px 44px);border-radius:40px;animation:drift 14s ease-in-out infinite alternate}
-.blob{background:var(--a);border-radius:58% 42% 63% 37%/44% 58% 42% 56%;animation:morph 16s ease-in-out infinite alternate}
-.disc{border-radius:50%;background:var(--b)}
-.half{border-radius:999px 999px 0 0;background:var(--b)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes drift{to{transform:translate(-30px,24px) rotate(6deg)}}
-@keyframes morph{to{border-radius:38% 62% 41% 59%/61% 39% 60% 40%;transform:rotate(24deg) scale(1.08)}}
 /* 進度條 */
 #bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:4px;padding:10px 12px;mix-blend-mode:difference}
 #bar i{flex:1;border-radius:3px;background-color:rgba(255,255,255,.3);transition:background-color .3s}
@@ -90,13 +69,13 @@ section.on .clock rect{transform:scaleY(1)}
 .rank .track b{display:block;height:100%;width:0;border-radius:10px;background:var(--a);transition:width 1.1s cubic-bezier(.2,.8,.2,1) .3s}
 /* 三搭檔 */
 .trio{display:grid;gap:10px;margin-top:26px}
-.trio .p{border-radius:20px;padding:12px 20px;color:#15110a;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px;transform-origin:left;width:0;min-width:fit-content;transition:width 1.1s cubic-bezier(.2,.8,.2,1) .2s;white-space:nowrap;overflow:hidden}
+.trio .p{border-radius:20px;padding:12px 20px;color:var(--on-src);display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px;transform-origin:left;width:0;min-width:fit-content;transition:width 1.1s cubic-bezier(.2,.8,.2,1) .2s;white-space:nowrap;overflow:hidden}
 .trio h3{font-size:clamp(22px,4vw,34px);font-weight:900} .trio small{font-weight:700;font-size:13px;opacity:.75;display:block;margin-top:2px}
 .trio .pc{font-family:var(--num);font-weight:900;font-size:clamp(34px,6.5vw,60px);line-height:.9;padding-left:18px}
 /* 口頭禪 */
 .phr{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:24px;align-items:baseline}
 .phr div{font-weight:900;line-height:1.1;padding:.18em .45em;border-radius:.4em;background:var(--fg);color:var(--bg)}
-.phr div:nth-child(3n+1){background:var(--a);color:#fff} .phr div:nth-child(3n+2){background:var(--b);color:#16110a}
+.phr div:nth-child(3n+1){background:var(--a);color:var(--on-a)} .phr div:nth-child(3n+2){background:var(--b);color:var(--on-b)}
 .phr span{font-family:var(--num);font-size:.5em;margin-left:.5em;opacity:.8}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;margin-top:26px;text-align:center}
 .vs .x{font-family:var(--num);font-weight:900;font-size:28px;opacity:.5;padding-bottom:28px}
@@ -110,9 +89,9 @@ section.on .clock rect{transform:scaleY(1)}
 .list h3{font-size:clamp(20px,3.6vw,30px);font-weight:900;line-height:1.25}
 .list small{font-weight:700;opacity:.75;font-size:14px}
 blockquote{font-size:clamp(24px,4.6vw,42px);font-weight:900;line-height:1.4;margin-top:22px;padding-left:22px;border-left:8px solid var(--a)}
-.card{background:var(--cream);color:var(--ink);border-radius:28px;padding:clamp(22px,4vw,36px);margin-top:26px;box-shadow:10px 10px 0 var(--a)}
+.card{background:var(--card-bg);color:var(--card-fg);border-radius:28px;padding:clamp(22px,4vw,36px);margin-top:26px;box-shadow:10px 10px 0 var(--a)}
 .card .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:18px}
-.card .g .mid{font-size:clamp(30px,6vw,52px);color:var(--blue)} .card .g span{font-weight:800;font-size:14px;display:block;margin-top:2px}
+.card .g .mid{font-size:clamp(30px,6vw,52px);color:var(--card-num)} .card .g span{font-weight:800;font-size:14px;display:block;margin-top:2px}
 .card h3{font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.15} .card .tag{font-weight:800;letter-spacing:.16em;font-size:13px;opacity:.6}
 .foot{font-size:14px;line-height:1.75;font-weight:600;opacity:.82;margin-top:16px;display:grid;gap:8px}
 
@@ -135,7 +114,7 @@ section:not(.on) .inner *{transition-duration:0s!important;transition-delay:0s!i
 .months .col{cursor:pointer;transition:opacity .25s,transform .35s cubic-bezier(.2,1.5,.4,1)}
 .months.pick .col{opacity:.32} .months.pick .col.hi{opacity:1;transform:translateY(-6px)}
 .heat{touch-action:pan-y;cursor:crosshair} .heat i.hi{transform:scale(2.1)!important;outline:2px solid var(--fg);z-index:3;position:relative;transition-delay:0s!important;transition-duration:.15s!important}
-.clock{touch-action:pan-y;cursor:pointer} .clock g.hi rect{fill:var(--mint)}
+.clock{touch-action:pan-y;cursor:pointer} .clock g.hi rect{fill:var(--clock-hi)}
 .pop>div{transform:scale(0) rotate(-8deg);transition:transform .6s cubic-bezier(.2,1.6,.35,1);transition-delay:calc(var(--i)*70ms + 250ms);cursor:pointer;user-select:none;-webkit-user-select:none}
 section.on .pop>div{transform:none}
 .pop>div.wig{animation:wig .5s cubic-bezier(.3,1.6,.4,1)}
@@ -143,27 +122,24 @@ section.on .pop>div{transform:none}
 .slide>*{opacity:0;transform:translateX(-36px);transition:opacity .5s,transform .7s cubic-bezier(.2,1,.3,1);transition-delay:calc(var(--i)*90ms + 250ms)}
 section.on .slide>*{opacity:1;transform:none}
 .trio .p{cursor:pointer} .trio .p:active{filter:brightness(.93)}
-.marq{position:absolute;z-index:1;left:-10%;width:120%;bottom:9vh;rotate:-5deg;background:var(--mint);color:var(--ink);font-weight:900;white-space:nowrap;overflow:hidden;padding:.4em 0;font-size:clamp(17px,3.2vw,28px);translate:0 calc(var(--p,0)*-40vh)}
-.marq span{display:inline-block;animation:marq 26s linear infinite}
-@keyframes marq{to{transform:translateX(-50%)}}
 .card{cursor:pointer;transition:transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .35s} .card:active{transform:translate(5px,5px);box-shadow:5px 5px 0 var(--a)}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
 #bar i{height:19px;padding:8px 0;background-clip:content-box;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.inner{translate:none;opacity:1;scale:none}.shape,.marq{translate:none}.ch{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.inner{translate:none!important;opacity:1!important;scale:none!important}.shape,.marq{translate:none!important}.ch{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (max-width:560px){section{padding-left:22px;padding-right:22px}.clockwrap{justify-content:center}}
 
 .vs span{font-size:clamp(15px,2.4vw,22px)}
 html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-spacing:.14em}
+
+/* ===== Theme ===== */
+__THEME_CSS__
 </style>
 </head>
 <body>
 <div id="bar" data-tap></div><canvas id="fx"></canvas><div id="hint" data-t="hint"></div>
 
-<section id="cover" class="t-ink">
-  <div class="shape ring" style="width:78vmin;height:78vmin;right:-22vmin;top:-20vmin"></div>
-  <div class="shape blob" style="width:44vmin;height:44vmin;left:-14vmin;bottom:-12vmin;--a:var(--red)"></div>
-  <div class="marq"><span id="marq"></span></div>
+<section id="cover">
   <div class="inner">
     <div class="kicker" id="coverK"></div>
     <h1 id="coverH"></h1>
@@ -171,9 +147,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="total" class="t-red">
-  <div class="shape disc" style="width:60vmin;height:60vmin;right:-18vmin;bottom:-22vmin;--b:var(--yellow)"></div>
-  <div class="shape stripe" style="width:40vmin;height:14vmin;right:-6vmin;top:12vmin;--b:#1a0a05"></div>
+<section id="total">
   <div class="inner">
     <div class="kicker" data-t="total_k"></div>
     <div class="big" data-n="prompts"></div>
@@ -186,8 +160,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="months" class="t-ink">
-  <div class="shape half" style="width:50vmin;height:25vmin;left:-10vmin;top:-4vmin;--b:var(--violet);transform:rotate(180deg)"></div>
+<section id="months">
   <div class="inner">
     <div class="kicker" data-t="months_k"></div>
     <h2 id="monthsH"></h2>
@@ -198,8 +171,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="streak" class="t-mint">
-  <div class="shape ring" style="width:56vmin;height:56vmin;right:-20vmin;top:-22vmin;--a:var(--blue);opacity:.35"></div>
+<section id="streak">
   <div class="inner">
     <div class="kicker" data-t="streak_k"></div>
     <div class="big"><span data-n="streakN"></span><small data-t="unit_day"></small></div>
@@ -211,8 +183,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="clockS" class="t-blue">
-  <div class="shape disc" style="width:30vmin;height:30vmin;left:-14vmin;bottom:-12vmin;--b:var(--pink)"></div>
+<section id="clockS">
   <div class="inner">
     <div class="kicker" data-t="clock_k"></div>
     <h2 id="clockTitle"></h2>
@@ -227,8 +198,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="srcs" class="t-cream">
-  <div class="shape stripe" style="width:46vmin;height:18vmin;right:-10vmin;top:8vmin;--b:var(--yellow)"></div>
+<section id="srcs">
   <div class="inner">
     <div class="kicker" id="trioK"></div>
     <h2 id="trioH"></h2>
@@ -238,8 +208,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="auto" class="t-violet">
-  <div class="shape ring" style="width:70vmin;height:70vmin;left:-30vmin;bottom:-30vmin"></div>
+<section id="auto">
   <div class="inner">
     <div class="kicker" data-t="auto_k"></div>
     <div class="big" data-n="autos"></div>
@@ -249,8 +218,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="tok" class="t-yellow">
-  <div class="shape blob" style="width:50vmin;height:50vmin;right:-16vmin;top:-14vmin;--a:var(--red)"></div>
+<section id="tok">
   <div class="inner">
     <div class="kicker" data-t="tok_k"></div>
     <div class="big"><span data-n="tokBig"></span><small id="tokUnit"></small></div>
@@ -263,8 +231,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="modelsS" class="t-ink">
-  <div class="shape stripe" style="width:40vmin;height:16vmin;right:-8vmin;bottom:10vmin;--b:var(--blue)"></div>
+<section id="modelsS">
   <div class="inner">
     <div class="kicker" data-t="models_k"></div>
     <h2 id="modelsH"></h2>
@@ -273,8 +240,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="phrS" class="t-pink">
-  <div class="shape disc" style="width:40vmin;height:40vmin;right:-14vmin;bottom:-14vmin;--b:var(--yellow)"></div>
+<section id="phrS">
   <div class="inner">
     <div class="kicker" data-t="phr_k"></div>
     <h2 id="phrH"></h2>
@@ -283,8 +249,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="man" class="t-red">
-  <div class="shape half" style="width:60vmin;height:30vmin;right:-10vmin;bottom:-2vmin;--b:#1a0a05;opacity:.16"></div>
+<section id="man">
   <div class="inner">
     <div class="kicker" data-t="man_k"></div>
     <h2 id="manH"></h2>
@@ -302,8 +267,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="topicsS" class="t-cream">
-  <div class="shape ring" style="width:50vmin;height:50vmin;right:-18vmin;top:-18vmin;--a:var(--pink)"></div>
+<section id="topicsS">
   <div class="inner">
     <div class="kicker" data-t="top_k"></div>
     <h2 data-t="top_h"></h2>
@@ -312,8 +276,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="maraS" class="t-blue">
-  <div class="shape stripe" style="width:44vmin;height:16vmin;left:-10vmin;top:10vmin;--b:var(--mint)"></div>
+<section id="maraS">
   <div class="inner">
     <div class="kicker" data-t="mara_k"></div>
     <h2 id="maraH"></h2>
@@ -321,8 +284,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="firstS" class="t-ink">
-  <div class="shape blob" style="width:46vmin;height:46vmin;right:-14vmin;bottom:-14vmin;--a:var(--violet)"></div>
+<section id="firstS">
   <div class="inner">
     <div class="kicker" id="firstK"></div>
     <blockquote id="first"></blockquote>
@@ -330,8 +292,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
   </div>
 </section>
 
-<section id="final" class="t-yellow">
-  <div class="shape ring" style="width:64vmin;height:64vmin;left:-26vmin;top:-26vmin;--a:var(--red);opacity:.5"></div>
+<section id="final">
   <div class="inner">
     <div class="kicker" id="finalK"></div>
     <div class="card" id="card" data-tap>
@@ -345,6 +306,7 @@ html[lang=en] h1{font-size:clamp(40px,9vw,100px)} html[lang=en] .kicker{letter-s
 
 <script>
 const D=__DATA__;
+const THEME=__THEME__;
 const lang=(D.lang||'en').toLowerCase().startsWith('zh')?'zh':'en';
 const L={zh:{
  hint:'往下滑 ↓',cover_k:'{year} · AI 對話年度複盤',cover_h:'{name} 的<br><em>{year}</em><br>都跟 AI<br>說了什麼',
@@ -405,7 +367,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const mon=i=>lang==='zh'?(i+1)+' 月':MON[i];
 const md=s=>{const[,m,d]=s.split('-');return lang==='zh'?(+m)+'/'+(+d):MON[m-1]+' '+(+d)};
 const NAMES=Object.assign({hermes:'Hermes',claude:'Claude Code',codex:'Codex',openclaw:'OpenClaw',cursor:'Cursor',opencode:'opencode'},D.srcNames||{});
-const COLS={hermes:'#ffdf3d',claude:'#ff6a3d',codex:'#39d5ff',openclaw:'#ff9bd2',cursor:'#b79bff',opencode:'#7af0bf'},XCOL=['#9be564','#ffa94d','#74c0fc','#e599f7'];
+const COLS=Object.assign({hermes:'#ffdf3d',claude:'#ff6a3d',codex:'#39d5ff',openclaw:'#ff9bd2',cursor:'#b79bff',opencode:'#7af0bf'},THEME.sourceColors||{}),XCOL=THEME.extraColors||['#9be564','#ffa94d','#74c0fc','#e599f7'];
 const SRC=k=>[NAMES[k]||k,COLS[k]||XCOL[D.srcs.indexOf(k)%XCOL.length]];
 document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
 // 沒資料的卡片先拿掉
@@ -447,8 +409,8 @@ set('legend',shown.map(k=>'<span><i style="background:'+SRC(k)[1]+'"></i>'+esc(S
 // 時鐘
 (()=>{const mx=Math.max(...D.hour),pk=D.hour.indexOf(mx),mn=D.hour.indexOf(Math.min(...D.hour));let s='';
   for(let h=0;h<24;h++){const len=14+D.hour[h]/mx*96;
-    s+='<g data-h="'+h+'" transform="rotate('+(h*15)+')"><rect x="-9" y="'+(-46-len)+'" width="18" height="'+len+'" rx="9" fill="'+(h===pk?'var(--yellow)':h<5?'var(--pink)':'var(--cream)')+'" style="transition-delay:'+(h*30)+'ms"/></g>'}
-  for(const h of [0,6,12,18]){const a=h*15*Math.PI/180;s+='<text x="'+(Math.sin(a)*28)+'" y="'+(-Math.cos(a)*28+5)+'" text-anchor="middle" font-size="14" font-weight="900" fill="var(--cream)" font-family="ui-rounded,sans-serif">'+h+'</text>'}
+    s+='<g data-h="'+h+'" transform="rotate('+(h*15)+')"><rect x="-9" y="'+(-46-len)+'" width="18" height="'+len+'" rx="9" fill="'+(h===pk?'var(--clock-peak)':h<5?'var(--clock-night)':'var(--clock-day)')+'" style="transition-delay:'+(h*30)+'ms"/></g>'}
+  for(const h of [0,6,12,18]){const a=h*15*Math.PI/180;s+='<text x="'+(Math.sin(a)*28)+'" y="'+(-Math.cos(a)*28+5)+'" text-anchor="middle" font-size="14" font-weight="900" fill="var(--clock-label)" font-family="ui-rounded,sans-serif">'+h+'</text>'}
   $('#clock').innerHTML=s;
   set('clockTitle',T('clock_h',{h:pk})+(D.night/D.prompts>=.15?T('clock_h2'):''));
   const wd=L[lang].wd,wmx=D.weekday.indexOf(Math.max(...D.weekday)),wmn=D.weekday.indexOf(Math.min(...D.weekday));
@@ -485,7 +447,7 @@ const SHOT=new URLSearchParams(location.search).get('shot'),STILL=SHOT!==null||m
 const secs=[...document.querySelectorAll('section')],bar=$('#bar');let cur=0;
 const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:STILL?'auto':'smooth'});
 secs.forEach((_,i)=>{const b=document.createElement('i');b.onclick=()=>go(i);bar.appendChild(b)});
-$('#marq').textContent=(((D.phrases||[]).length?D.phrases.map(p=>p[0]):D.srcs.map(k=>SRC(k)[0])).join('  ✦  ')+'  ✦  ').repeat(6);
+if($('#marq'))$('#marq').textContent=(((D.phrases||[]).length?D.phrases.map(p=>p[0]):D.srcs.map(k=>SRC(k)[0])).join('  ✦  ')+'  ✦  ').repeat(6);
 function split(el){let i=0;(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();
   (c.textContent.match(/[「『（“]*(?:[A-Za-z0-9\/.,:%'’–-]+|[^\s])[，。、：；！？」』）”]*|\s+/gsu)||[]).forEach(t=>{if(/^\s+$/.test(t)){f.append(t);return}
     const sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',i++);sp.textContent=t;f.append(sp)});c.replaceWith(f)}else if(c.nodeName!=='BR')walk(c)})})(el);el.classList.add('split')}
@@ -533,7 +495,7 @@ $('#trio').addEventListener('click',e=>{const p=e.target.closest('.p');if(!p)ret
 document.querySelectorAll('.pop').forEach(b=>b.addEventListener('click',e=>{const d=e.target.closest('.pop>div');if(!d)return;d.classList.remove('wig');void d.offsetWidth;d.classList.add('wig');confetti(e.clientX,e.clientY,14)}));
 const fx=$('#fx'),cx=fx.getContext('2d');let parts=[],raf=0;
 function size(){const r=Math.min(2,devicePixelRatio||1);fx.width=innerWidth*r;fx.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}size();addEventListener('resize',size);
-function confetti(x,y,n){if(STILL)return;const col=['#ff4a2e','#ffdf3d','#2a36ff','#7af0bf','#ff9bd2','#7b3cff','#fff4e0'],bigB=n>40;
+function confetti(x,y,n){if(STILL)return;const col=THEME.confetti||['#fff'],bigB=n>40;
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(bigB?7:3)+Math.random()*(bigB?13:6);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(bigB?7:3),w:6+Math.random()*8,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.5,c:col[i%col.length],l:1,o:Math.random()>.7})}
   if(!raf)raf=requestAnimationFrame(draw)}
 function draw(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0&&p.y<innerHeight+40);
@@ -544,5 +506,6 @@ $('#card').addEventListener('click',e=>confetti(e.clientX,e.clientY,120));
 if(SHOT!==null){document.documentElement.style.cssText='scroll-snap-type:none;scroll-behavior:auto';const st=document.createElement('style');st.textContent='*{transition:none!important;animation:none!important}section{display:none}section.show{display:flex}';document.head.appendChild(st);
   const s=secs[+SHOT]||secs[0];s.classList.add('show');enter(s)}
 </script>
+__THEME_JS__
 </body>
 </html>

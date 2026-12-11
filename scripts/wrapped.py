@@ -6,6 +6,7 @@
   python3 scripts/wrapped.py all --hosts local,mini   # plus other machines over ssh
   python3 scripts/wrapped.py build                    # rebuild the page after editing story.json
   python3 scripts/wrapped.py demo                     # a page made from fake data
+  python3 scripts/wrapped.py build --theme classic    # pick a look (templates/themes/)
 
 Settings come from config.json (see config.example.json); flags override it.
 Output: data/raw/<host>.json, data/stats.json, dist/index.html. Nothing is uploaded.
@@ -21,12 +22,13 @@ def load_cfg(args):
     cfg = {}
     p = os.path.join(ROOT, args.config)
     if os.path.exists(p): cfg = json.load(open(p, encoding='utf-8'))
-    for k in ('year', 'tz', 'name', 'lang'):
+    for k in ('year', 'tz', 'name', 'lang', 'theme'):
         if getattr(args, k, None) is not None: cfg[k] = getattr(args, k)
     if getattr(args, 'hosts', None): cfg['hosts'] = args.hosts.split(',')
     cfg.setdefault('year', datetime.datetime.now().year)
     if cfg.get('tz') is None: cfg['tz'] = round((-time.altzone if time.localtime().tm_isdst > 0 else -time.timezone) / 3600.0, 2)
     cfg.setdefault('hosts', ['local']); cfg.setdefault('lang', 'en'); cfg.setdefault('name', '')
+    cfg['theme'] = cfg.get('theme') or build_mod.DEFAULT_THEME
     return cfg
 
 
@@ -75,8 +77,8 @@ def build(cfg, stats=None, story_path=None, out=None):
     if os.path.exists(sp): story = json.load(open(sp, encoding='utf-8'))
     story.setdefault('name', cfg.get('name', '')); story.setdefault('lang', cfg.get('lang', 'en'))
     out = out or os.path.join(ROOT, 'dist', 'index.html'); os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, 'w', encoding='utf-8').write(build_mod.build(stats, story))
-    print('built -> %s' % os.path.relpath(out, ROOT))
+    open(out, 'w', encoding='utf-8').write(build_mod.build(stats, story, cfg['theme']))
+    print('built -> %s (theme: %s)' % (os.path.relpath(out, ROOT), cfg['theme']))
 
 
 def main():
@@ -86,7 +88,11 @@ def main():
     ap.add_argument('--year', type=int); ap.add_argument('--tz', type=float, help='UTC offset in hours')
     ap.add_argument('--hosts', help='comma list: "local" and/or ssh host aliases')
     ap.add_argument('--name'); ap.add_argument('--lang', help='en or zh-TW')
+    ap.add_argument('--theme', help='page look, a folder in templates/themes/ (default: %s)' % build_mod.DEFAULT_THEME)
     args = ap.parse_args(); cfg = load_cfg(args)
+    if args.cmd in ('all', 'build', 'demo'):
+        try: build_mod.load_theme(cfg['theme'])   # fail before collecting, not after
+        except build_mod.ThemeError as e: sys.exit(str(e))
     if args.cmd == 'demo':
         import demo
         stats = demo.fake_stats(cfg['year'])

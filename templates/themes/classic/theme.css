@@ -1,0 +1,33 @@
+/* Classic: the original ai-wrapped look. Bold flat colors, rounded numbers, spinning rings and blobs. */
+:root{
+  --ink:#120e1c; --cream:#fff4e0; --red:#ff4a2e; --yellow:#ffdf3d; --blue:#2a36ff; --mint:#7af0bf; --pink:#ff9bd2; --violet:#7b3cff;
+  /* tokens the skeleton reads */
+  --font:-apple-system,"Segoe UI","PingFang TC","Hiragino Sans","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num: ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","PingFang TC",sans-serif;
+  --page-bg:var(--ink);
+  --on-src:#15110a; --on-a:#fff; --on-b:#16110a;
+  --card-bg:var(--cream); --card-fg:var(--ink); --card-num:var(--blue);
+  --clock-day:var(--cream); --clock-night:var(--pink); --clock-peak:var(--yellow); --clock-hi:var(--mint); --clock-label:var(--cream);
+}
+section{--bg:var(--ink);--fg:var(--cream);--a:var(--yellow);--b:var(--red)}
+.t-red{--bg:var(--red);--fg:#1a0a05;--a:var(--yellow);--b:var(--cream)}
+.t-yellow{--bg:var(--yellow);--fg:#17130a;--a:var(--red);--b:var(--blue)}
+.t-blue{--bg:var(--blue);--fg:var(--cream);--a:var(--yellow);--b:var(--pink)}
+.t-mint{--bg:var(--mint);--fg:#08231a;--a:var(--blue);--b:var(--red)}
+.t-pink{--bg:var(--pink);--fg:#2a0b22;--a:var(--blue);--b:var(--yellow)}
+.t-cream{--bg:var(--cream);--fg:var(--ink);--a:var(--red);--b:var(--blue)}
+.t-violet{--bg:var(--violet);--fg:var(--cream);--a:var(--mint);--b:var(--yellow)}
+.t-yellow em,.t-mint em,.t-pink em,.t-cream em{color:var(--a)}
+/* background shapes (used in sections.html) */
+.ring{border-radius:50%;background:repeating-radial-gradient(circle,var(--a) 0 14px,transparent 14px 34px);animation:spin 60s linear infinite;opacity:.9}
+.stripe{background:repeating-linear-gradient(135deg,var(--b) 0 18px,transparent 18px 44px);border-radius:40px;animation:drift 14s ease-in-out infinite alternate}
+.blob{background:var(--a);border-radius:58% 42% 63% 37%/44% 58% 42% 56%;animation:morph 16s ease-in-out infinite alternate}
+.disc{border-radius:50%;background:var(--b)}
+.half{border-radius:999px 999px 0 0;background:var(--b)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translate(-30px,24px) rotate(6deg)}}
+@keyframes morph{to{border-radius:38% 62% 41% 59%/61% 39% 60% 40%;transform:rotate(24deg) scale(1.08)}}
+/* cover marquee: the skeleton fills #marq with the catchphrases */
+.marq{position:absolute;z-index:1;left:-10%;width:120%;bottom:9vh;rotate:-5deg;background:var(--mint);color:var(--ink);font-weight:900;white-space:nowrap;overflow:hidden;padding:.4em 0;font-size:clamp(17px,3.2vw,28px);translate:0 calc(var(--p,0)*-40vh)}
+.marq span{display:inline-block;animation:marq 26s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
